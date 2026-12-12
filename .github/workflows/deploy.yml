@@ -22,6 +22,8 @@ concurrency:
 
 jobs:
   build:
+    # Este nombre es la comprobación obligatoria de la protección de main: si se cambia, hay que cambiarla también allí.
+    name: Compilar y comprobar
     runs-on: ubuntu-latest
     steps:
       - name: Descargar el repositorio
@@ -30,6 +32,13 @@ jobs:
         uses: withastro/action@a8b97df764791eb61fbf3338ef713b0e61ae05c5 # v6
         env:
           ASTRO_TELEMETRY_DISABLED: 1
+      # Si encuentra correos ajenos, teléfonos, DNI/NIE, IBAN, nombres de clientes o texto sin terminar, falla
+      # y la web no se publica. La lista de nombres es un secreto del repositorio (NOMBRES_CLIENTES), nunca un archivo.
+      # Dependabot no recibe secretos: en sus PR se comprueba todo menos los nombres.
+      - name: Comprobar datos de clientes y texto sin terminar
+        env:
+          NOMBRES_CLIENTES: ${{ secrets.NOMBRES_CLIENTES }}
+        run: node scripts/comprobar-publicacion.mjs ${{ github.actor != 'dependabot[bot]' && '--requiere-nombres' || '' }}
 
   deploy:
     needs: build
