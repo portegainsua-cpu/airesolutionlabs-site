@@ -22,6 +22,8 @@ concurrency:
 
 jobs:
   build:
+    # Este nombre es la comprobación obligatoria de la protección de main: si se cambia, hay que cambiarla también allí.
+    name: Compilar y comprobar
     runs-on: ubuntu-latest
     steps:
       - name: Descargar el repositorio
@@ -30,6 +32,11 @@ jobs:
         uses: withastro/action@a8b97df764791eb61fbf3338ef713b0e61ae05c5 # v6
         env:
           ASTRO_TELEMETRY_DISABLED: 1
+      # Si encuentra correos ajenos, teléfonos, DNI/NIE, IBAN, texto sin terminar o el símbolo €, falla
+      # y la web no se publica. Los nombres de clientes se comprueban antes de subir nada, en privado
+      # (ronda o PC de Pablo), con la lista sacada en el momento de sus hojas: los registros de Actions son públicos.
+      - name: Comprobar datos personales y texto sin terminar
+        run: node scripts/comprobar-publicacion.mjs
 
   deploy:
     needs: build
