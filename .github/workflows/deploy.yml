@@ -32,13 +32,11 @@ jobs:
         uses: withastro/action@a8b97df764791eb61fbf3338ef713b0e61ae05c5 # v6
         env:
           ASTRO_TELEMETRY_DISABLED: 1
-      # Si encuentra correos ajenos, teléfonos, DNI/NIE, IBAN, nombres de clientes o texto sin terminar, falla
-      # y la web no se publica. La lista de nombres es un secreto del repositorio (NOMBRES_CLIENTES), nunca un archivo.
-      # Dependabot no recibe secretos: en sus PR se comprueba todo menos los nombres.
-      - name: Comprobar datos de clientes y texto sin terminar
-        env:
-          NOMBRES_CLIENTES: ${{ secrets.NOMBRES_CLIENTES }}
-        run: node scripts/comprobar-publicacion.mjs ${{ github.actor != 'dependabot[bot]' && '--requiere-nombres' || '' }}
+      # Si encuentra correos ajenos, teléfonos, DNI/NIE, IBAN, texto sin terminar o el símbolo €, falla
+      # y la web no se publica. Los nombres de clientes se comprueban antes de subir nada, en privado
+      # (ronda o PC de Pablo), con la lista sacada en el momento de sus hojas: los registros de Actions son públicos.
+      - name: Comprobar datos personales y texto sin terminar
+        run: node scripts/comprobar-publicacion.mjs
 
   deploy:
     needs: build

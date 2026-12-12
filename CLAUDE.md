@@ -27,11 +27,11 @@ Nada llega a la web sin la aprobación de Pablo. Fusionar un Pull Request en mai
 - Nunca escribas en el repo, en commits, en ramas ni en Pull Requests: nombres, correos, teléfonos, direcciones, DNI/NIF, cuentas bancarias ni ningún otro dato de clientes, colaboradores, contactos o familia de Pablo, ni datos sacados de sus hojas (Solicitudes, libro de cuentas, tareas) o de la base del Panel.
 - Los casos reales van solo anonimizados (sector y tamaño, nunca nombres) y en formato problema → decisión → resultado, sin cifras inventadas.
 - Correos permitidos en el código: los de @airesolutionlabs.com y los de ejemplo de los formularios (ana@suempresa.es).
-- Comprobación de publicación, antes de cada push y antes de cada PR:
-  1. Genera una lista de nombres a vigilar FUERA del repo (por ejemplo /tmp/nombres-clientes.txt), un nombre completo o empresa por línea, con los contactos de la hoja Solicitudes y los clientes del libro de cuentas. Nunca la guardes dentro del repo.
-  2. npm run build
-  3. node scripts/comprobar-publicacion.mjs --nombres /tmp/nombres-clientes.txt --requiere-nombres
-  Debe dar «0 problemas». En GitHub se repite sola en cada PR y en cada push a main, con la lista guardada como secreto NOMBRES_CLIENTES; si falla, no se puede fusionar ni se publica.
+- Comprobación de publicación, antes de cada push y antes de cada PR (tres redes, decididas por Pablo el 12/12/2026):
+  1. Genera en el momento una lista de nombres a vigilar FUERA del repo (por ejemplo /tmp/nombres-clientes.txt), un nombre completo o empresa por línea, con los contactos de la hoja Solicitudes y los clientes del libro de cuentas. Así un cliente nuevo queda cubierto en cuanto está en la hoja. Nunca la guardes dentro del repo ni en ningún otro sitio.
+  2. Compila main en una carpeta aparte (por ejemplo git worktree add /tmp/base main, y allí npm ci y npm run build) y después tu rama (npm run build).
+  3. node scripts/comprobar-publicacion.mjs --nombres /tmp/nombres-clientes.txt --requiere-nombres --comparar-con /tmp/base/dist
+  Debe dar «0 problemas». La línea «Nombres propios nuevos» va a la ficha que revisa Pablo (nunca al PR ni a GitHub). En GitHub, la comprobación «Compilar y comprobar» repite en cada PR y en cada push a main lo que no depende de la lista (correos, teléfonos, DNI/NIE, IBAN, texto sin terminar y €); si falla, no se puede fusionar ni se publica.
 - Las excepciones del script (EXCEPCIONES) y la lista de dominios permitidos solo se cambian por encargo directo de Pablo.
 
 ## Rondas programadas (sin Pablo delante)
@@ -41,8 +41,8 @@ Las rondas leen las Instrucciones para agentes y la hoja «AI Resolution Labs - 
   - propuestas de Muse o de Claude que traen el análisis completo del apartado 15 de las Instrucciones (problema, datos y fuentes, cambio, resultado esperado como estimación y cómo se medirá). Esas se pueden preparar sin aceptación previa: Pablo decide con un solo clic.
 - Qué no se toca nunca en una ronda: precios y `mostrarPrecios`, aviso legal, política de privacidad, datos del titular, .github/, scripts/comprobar-publicacion.mjs, este CLAUDE.md, ni ajustes, protecciones, secretos o permisos del repositorio en GitHub.
 - Como mucho 2 Pull Requests de rondas abiertos a la vez. Si ya hay 2, no se empieza otro.
-- Para que Pablo revise: el PR lleva en su descripción el objetivo SEO/GEO, el antes y el después de cada texto cambiado y la comprobación en verde. En Entregables, el Doc de la tarea con lo mismo. En la columna M de la hoja: enlace al Doc, enlace al PR, «PR #n · commit» con el hash completo de la cabeza del PR y un resumen de una o dos frases. Estado: Pendiente de aprobación.
-- Si la tarea vuelve Devuelta: se rehace en la misma rama, se repite la comprobación y se actualiza M con el commit nuevo.
+- Para que Pablo revise: la ficha corta de la tarea en la base del Panel (colección fichas_web, formato en la Guía de la web para agentes), con el mismo commit que la cabeza del PR. Sin ficha de ese commit, el Panel no deja aprobar. El PR lleva en su descripción el objetivo SEO/GEO y el antes y el después de cada texto cambiado (nunca la línea de nombres propios). En la columna M de la hoja: enlace al Doc de Entregables, enlace al PR, «PR #n · commit» con el hash completo y un resumen de una o dos frases. Estado: Pendiente de aprobación.
+- Si la tarea vuelve Devuelta: se rehace en la misma rama, se repite la comprobación y se actualizan la ficha y M con el commit nuevo.
 - Publicar (solo con el clic de Pablo). Se fusiona solo si se cumple TODO esto:
   1. La fila está en estado «Aprobada · publicar» y la columna Q dice Pablo.
   2. En la base del Panel existe la aprobación de esa tarea (colección publicar_web) con el mismo número de PR y el mismo hash de commit. Si la ronda no puede leer la base del Panel, no fusiona y lo explica en L.
@@ -53,7 +53,7 @@ Las rondas leen las Instrucciones para agentes y la hoja «AI Resolution Labs - 
 - En el PC: mantén arrancada una vista previa local de la web y di a Pablo la dirección para abrirla. Si hace falta instalar algo, pregunta antes.
 - Cambios que se ven o se usan (textos, colores, botones, imágenes, menú, formulario, chatbot, enlaces):
   - en el PC: antes de hacerlos, explica en una frase qué vas a cambiar y en qué parte de la página; después, di qué hay que recargar y dónde mirar; espera el "OK" de Pablo antes del commit. Si dice que no, deshaz el cambio;
-  - en una ronda: el "OK" lo sustituyen el Doc con el antes y el después y el clic del Panel.
+  - en una ronda: el "OK" lo sustituyen la ficha con el antes y el después y el clic del Panel.
 - Cambios técnicos que no se ven (robots.txt, sitemap, metadatos, datos estructurados, configuración): hazlos y resúmelos en una línea al terminar cada uno. También necesitan la aprobación de Pablo para fusionarse.
 - Si cambia el texto de una pregunta o respuesta del FAQ, actualízalo igual, palabra por palabra, en el JSON-LD de FAQPage de index.html, en el mismo commit.
 

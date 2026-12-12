@@ -4,13 +4,17 @@
 // ni a la web: correos ajenos, teléfonos, DNI/NIE, IBAN, nombres de clientes y texto sin terminar.
 //
 // Uso:
-//   node scripts/comprobar-publicacion.mjs [--nombres RUTA] [--requiere-nombres] [--sin-dist]
+//   node scripts/comprobar-publicacion.mjs [--nombres RUTA] [--requiere-nombres] [--comparar-con DIST_BASE] [--sin-dist]
 //
-// --nombres RUTA      Archivo con un nombre por línea (clientes, empresas). Debe estar FUERA del repositorio.
-//                     En GitHub Actions, en su lugar, la lista llega en la variable de entorno NOMBRES_CLIENTES.
-// --requiere-nombres  Falla si no hay lista de nombres (así no se salta la comprobación sin darse cuenta).
-// --sin-dist          No mira dist/ (para comprobar antes de compilar).
+// --nombres RUTA          Archivo con un nombre por línea (clientes, empresas), generado en el momento a partir de
+//                         las hojas de Pablo. Debe estar FUERA del repositorio. Solo en las rondas y en el PC de Pablo.
+// --requiere-nombres      Falla si no hay lista de nombres (así no se salta la comprobación sin darse cuenta).
+// --comparar-con DIST     Lista los nombres propios nuevos (dos o más palabras seguidas con mayúscula) que aparecen
+//                         en dist/ y no estaban en la web de DIST (la compilación de main). Es informativo: no falla.
+//                         Su salida va a la ficha que revisa Pablo; nunca se usa en GitHub Actions, cuyos registros son públicos.
+// --sin-dist              No mira dist/ (para comprobar antes de compilar).
 //
+// En GitHub Actions se ejecuta sin opciones: correos, teléfonos, DNI/NIE, IBAN, texto sin terminar y €.
 // Sale con código 1 si encuentra algo. Nunca imprime un nombre de la lista: solo su número de línea en ella.
 
 import { execSync } from 'node:child_process';
@@ -93,7 +97,7 @@ function revisaDatos(texto, donde) {
 
 // ---------- nombres de clientes ----------
 function cargaNombres() {
-  let crudo = process.env.NOMBRES_CLIENTES || '';
+  let crudo = '';
   const ruta = valor('--nombres');
   if (ruta) {
     const abs = resolve(ruta);
@@ -115,7 +119,7 @@ function revisaNombres(texto, donde, nombres) {
 
 // ---------- ejecución ----------
 const nombres = cargaNombres();
-if (!nombres.length && flag('--requiere-nombres')) { console.error('Falta la lista de nombres de clientes (NOMBRES_CLIENTES o --nombres).'); process.exit(2); }
+if (!nombres.length && flag('--requiere-nombres')) { console.error('Falta la lista de nombres de clientes (--nombres).'); process.exit(2); }
 
 for (const f of archivosGit()) {
   const texto = readFileSync(join(RAIZ, f), 'utf8');
@@ -139,6 +143,37 @@ if (!flag('--sin-dist')) {
       for (const r of SIN_TERMINAR) { const m = vis.match(r); if (m) apunta('Texto sin terminar', rel, '«' + m[0] + '»'); }
     }
   }
+}
+
+// ---------- nombres propios nuevos (informativo, solo en privado) ----------
+const CONECTORES = new Set(['de', 'del', 'la', 'las', 'los', 'y', 'e', '&']);
+function nombresPropios(texto) {
+  const res = new Set();
+  const palabras = texto.split(/\s+/);
+  let actual = [];
+  const cierra = () => { while (actual.length && CONECTORES.has(actual[actual.length - 1].toLowerCase())) actual.pop(); if (actual.filter((w) => !CONECTORES.has(w.toLowerCase())).length >= 2) res.add(actual.join(' ')); actual = []; };
+  for (const bruta of palabras) {
+    const w = bruta.replace(/^[«"“(¿¡]+|[»"”).,:;!?]+$/g, '');
+    const finFrase = /[.!?:;]$/.test(bruta);
+    if (/^\p{Lu}[\p{L}'’-]*$/u.test(w) || /^[A-Z][A-Z0-9]+$/.test(w)) actual.push(w);
+    else if (actual.length && CONECTORES.has(w.toLowerCase())) actual.push(w);
+    else cierra();
+    if (finFrase) cierra();
+  }
+  cierra();
+  return res;
+}
+function nombresDeDist(dir) {
+  const todos = new Set();
+  for (const p of archivosDist(dir)) if (/\.html?$/i.test(p)) for (const n of nombresPropios(textoVisible(readFileSync(p, 'utf8').replace(/<\/(p|h[1-6]|li|div|td|th|dt|dd|span|a|button|label|figcaption|footer|header|section|nav|summary)>|<br\s*\/?>/gi, ' . ')))) todos.add(n);
+  return todos;
+}
+const base = valor('--comparar-con');
+if (base) {
+  if (!existsSync(base)) { console.error('No existe la compilación de comparación: ' + base); process.exit(2); }
+  const antes = nombresDeDist(base), ahora = nombresDeDist(join(RAIZ, 'dist'));
+  const nuevos = [...ahora].filter((n) => !antes.has(n)).sort();
+  console.log('Nombres propios nuevos: ' + (nuevos.length ? nuevos.join(' · ') : 'ninguno'));
 }
 
 if (hallazgos.length) {
