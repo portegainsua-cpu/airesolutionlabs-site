@@ -18,6 +18,8 @@ export const organizacion = {
     { '@type': 'Country', name: 'España' },
   ],
   founder: { '@id': `${sitio}/#pablo` },
+  // Perfiles de la propia empresa (AIR-0032). Se añaden aquí las fichas externas cuando estén verificadas (AIR-0031).
+  sameAs: ['https://www.instagram.com/airesolutionlabs/'],
   // Catálogo de servicios v1
   knowsAbout: [
     'Asesoría en tecnología e IA',
