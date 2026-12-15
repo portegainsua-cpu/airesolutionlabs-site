@@ -344,6 +344,10 @@ button, input, textarea { font: inherit; }
 
 /* --- Hero y esquema del flujo --- */
 .hero { padding: var(--section-y) 0 calc(var(--section-y) * 0.75); }
+/* En el móvil, el titular empieza cerca de la cabecera para que el botón se vea al abrir. */
+@media (max-width: 639px) {
+  .hero { padding-top: var(--space-4); }
+}
 .hero .rejilla-dos { align-items: center; }
 .hero__texto { display: flex; flex-direction: column; gap: var(--space-5); }
 .hero__entradilla { max-width: 34em; }
