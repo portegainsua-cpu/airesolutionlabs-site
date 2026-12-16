@@ -4,7 +4,6 @@
 import Base from '../../../layouts/Base.astro';
 import HeroPagina from '../../../components/HeroPagina.astro';
 import BotonReserva from '../../../components/BotonReserva.astro';
-import Icono from '../../../components/Icono.astro';
 import SeccionLista from '../../../components/SeccionLista.astro';
 import TablaProductos from '../../../components/TablaProductos.astro';
 import NotaPrecios from '../../../components/NotaPrecios.astro';
@@ -92,7 +91,7 @@ const jsonld = {
 
     <HeroPagina migas={migas} etiqueta="Línea 1" titulo={h1} entradilla={entradilla}>
       <BotonReserva clase="boton boton--primario" evento={eventoDiagnostico}>Reservar diagnóstico gratuito</BotonReserva>
-      <a class="enlace-flecha" href="#incluye">Ver qué incluye <Icono nombre="flecha" /></a>
+      <a class="enlace-flecha" href="#incluye">Ver qué incluye</a>
     </HeroPagina>
 
     <SeccionLista titulo="Para negocios que pierden clientes por el camino" puntos={problemas} />
@@ -117,7 +116,7 @@ const jsonld = {
         <div class="destacado">
           <h3 class="titulo-tarjeta">Empiece con una tarjeta digital gratis</h3>
           <p>Le hago una tarjeta digital básica sin coste: sus datos, hasta seis enlaces, botón para guardar el contacto, código QR y opción de compartir. Al final lleva un aviso pequeño de AI Resolution Labs.</p>
-          <a class="enlace-flecha" href="https://founder.airesolutionlabs.com/tarjeta/">Pedir mi tarjeta gratis <Icono nombre="flecha-externa" /></a>
+          <a class="enlace-flecha" href="https://founder.airesolutionlabs.com/tarjeta/">Pedir mi tarjeta gratis</a>
         </div>
       </div>
     </section>

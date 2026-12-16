@@ -2,7 +2,6 @@
 // Página 404 (DESIGN §11): cabecera y pie normales, una frase, botón a la portada y enlace a contacto.
 // GitHub Pages la sirve en cualquier ruta que no exista; todas las rutas son absolutas.
 import Base from '../layouts/Base.astro';
-import Icono from '../components/Icono.astro';
 ---
 <Base titulo="Página no encontrada | AI Resolution Labs" descripcion="La página que busca no existe o ha cambiado de dirección." noindex>
   <div class="pagina">
@@ -13,7 +12,7 @@ import Icono from '../components/Icono.astro';
         <p class="entradilla">La página que busca no existe o ha cambiado de dirección.</p>
         <div class="error-404__acciones">
           <a class="boton boton--primario" href="/">Volver al inicio</a>
-          <a class="enlace-flecha" href="/#contacto">Contactar <Icono nombre="flecha" /></a>
+          <a class="enlace-flecha" href="/#contacto">Contactar</a>
         </div>
       </div>
     </div>

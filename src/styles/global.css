@@ -26,7 +26,10 @@
   /* Tipografía (§4) */
   --font-sans: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', monospace;
-  --text-display: clamp(2.75rem, 1.6rem + 4.2vw, 4.5rem);
+  /* Titular de portada: 36 px en el móvil, unos 48 px en un iPad apaisado y 56 px como máximo
+     en el ordenador (auditoría de diseño del 15/12/2026). Con 72 px, en la columna del hero
+     el titular partía en 5 o 6 líneas entre 1024 y 1180 px. */
+  --text-display: clamp(2.25rem, 1.2rem + 2.8vw, 3.5rem);
   --text-h1: clamp(2.25rem, 1.5rem + 3vw, 3.5rem);
   --text-h2: clamp(1.75rem, 1.3rem + 1.8vw, 2.5rem);
   --text-h3: 1.375rem;
@@ -398,7 +401,9 @@ button, input, textarea { font: inherit; }
 .flujo__nota { margin-top: var(--space-5); }
 
 /* --- Bloque "Por qué" --- */
-.porque .rejilla-dos { gap: var(--space-6) var(--space-8); align-items: end; }
+/* Titular arriba, a la altura del primer punto de la lista (antes quedaba abajo, con un hueco encima) */
+.porque .rejilla-dos { gap: var(--space-6) var(--space-8); align-items: start; }
+.porque .lista-puntos { margin-top: 0; }
 .porque__titulo { margin-top: var(--space-4); }
 .porque__textos { display: flex; flex-direction: column; gap: var(--space-4); }
 .porque__destacado { font-size: var(--text-lead); line-height: 1.5; color: var(--color-on-dark); }
@@ -430,7 +435,6 @@ button, input, textarea { font: inherit; }
 .tarjeta--enlace:hover .tarjeta__enlace { color: var(--color-accent); text-decoration: underline; }
 .tarjeta__enlace:focus-visible { outline: none; }
 .tarjeta__enlace:focus-visible::after { outline: 2px solid var(--color-focus); outline-offset: 2px; }
-.tarjeta__flecha { margin-top: auto; color: var(--color-accent); }
 .servicios__orientacion { margin-top: var(--space-bloque); color: var(--color-text-muted); }
 .servicios__orientacion a { font-weight: 500; }
 
@@ -440,9 +444,12 @@ button, input, textarea { font: inherit; }
   margin-top: var(--space-7);
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  /* 1, 2 o 4 columnas: nunca 3 + 1 (el cuarto paso quedaba solo en otra fila en 1024 px) */
+  grid-template-columns: 1fr;
   gap: var(--space-6) var(--space-5);
 }
+@media (min-width: 600px) { .pasos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .pasos { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .pasos li {
   display: flex;
   flex-direction: column;
@@ -452,7 +459,20 @@ button, input, textarea { font: inherit; }
 }
 
 /* --- Quién soy --- */
-.quien .rejilla-dos { grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: var(--space-bloque) var(--space-8); align-items: center; }
+.quien__rejilla { display: grid; gap: var(--space-5); }
+.quien__cabecera { display: flex; flex-direction: column; gap: var(--space-4); max-width: 36em; }
+@media (min-width: 880px) {
+  .quien__rejilla {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas: "foto cabecera" "foto texto";
+    grid-template-rows: auto 1fr;
+    gap: var(--space-5) var(--space-8);
+    align-items: start;
+  }
+  .quien__cabecera { grid-area: cabecera; }
+  .quien__foto { grid-area: foto; }
+  .quien__texto { grid-area: texto; }
+}
 .quien__foto {
   width: 100%;
   max-width: 480px;

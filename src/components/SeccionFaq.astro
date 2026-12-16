@@ -7,7 +7,7 @@ interface Props { preguntas: { pregunta: string; respuesta: string }[] }
 const { preguntas } = Astro.props;
 ---
 <section class="seccion" id="faq">
-  <div class="contenedor contenedor--lectura">
+  <div class="contenedor contenedor--columna">
     <h2 class="titulo-seccion">Preguntas frecuentes</h2>
     <Faq preguntas={preguntas} />
   </div>
