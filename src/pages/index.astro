@@ -2,7 +2,6 @@
 // Portada. Textos literales de la maqueta aprobada, pasados a "usted" en la etapa B
 // (solo pronombres y formas verbales; plazo de respuesta de 48 horas).
 import Base from '../layouts/Base.astro';
-import Icono from '../components/Icono.astro';
 import TarjetaServicio from '../components/TarjetaServicio.astro';
 import Faq from '../components/Faq.astro';
 import Formulario from '../components/Formulario.astro';
@@ -61,7 +60,7 @@ const dosCifras = (n: number) => String(n).padStart(2, '0');
         <p class="entradilla hero__entradilla">Sabe que la inteligencia artificial y las herramientas digitales pueden ahorrarle trabajo, pero no tiene horas para estudiarlas. Soy Pablo Ortega y hago esa parte por usted: le explico qué le sirve, lo pongo en marcha y le enseño a usarlo. Trabajo desde Sevilla con empresas de toda España.</p>
         <div class="hero__acciones">
           <a class="boton boton--primario" href="#contacto">Reserve 30 minutos gratis</a>
-          <a class="enlace-flecha" href="#servicios">Ver servicios <Icono nombre="flecha" /></a>
+          <a class="enlace-flecha" href="#servicios">Ver servicios</a>
         </div>
         <p class="texto-pequeno texto-apagado">Diagnóstico gratuito la primera vez.</p>
       </div>
@@ -135,16 +134,20 @@ const dosCifras = (n: number) => String(n).padStart(2, '0');
 
   <section class="seccion seccion--alterna quien" id="quien">
     <span id="nosotros"></span>
-    <div class="contenedor rejilla-dos">
-      <img class="quien__foto" src="/pablo.webp" alt="Pablo Ortega, fundador de AI Resolution Labs" width="640" height="800" loading="lazy" decoding="async">
-      <div class="quien__texto">
+    <!-- Cabecera (etiqueta + titular) arriba en todos los anchos: en el móvil, antes de la foto;
+         en pantallas anchas, a la derecha de la foto y alineada con su borde superior. -->
+    <div class="contenedor quien__rejilla">
+      <div class="quien__cabecera">
         <p class="etiqueta">Quién soy</p>
         <h2 class="titulo-seccion">Soy Pablo Ortega. Habla conmigo desde el primer mensaje hasta la entrega.</h2>
+      </div>
+      <img class="quien__foto" src="/pablo.webp" alt="Pablo Ortega, fundador de AI Resolution Labs" width="640" height="800" loading="lazy" decoding="async">
+      <div class="quien__texto">
         <p class="quien__destacado">Antes de AI Resolution Labs dirigí una empresa de marketing. Sé lo que es llevar un negocio con poco tiempo y muchos frentes abiertos.</p>
         <p class="texto-apagado">Hoy me dedico a estudiar herramientas de tecnología e IA, quedarme con las que funcionan y ponerlas en marcha en empresas reales. También desarrollo aplicaciones propias, y algunas ya están en uso.</p>
         <p class="texto-apagado">Trabajo con método: alcance cerrado, pruebas antes de entregar y todo explicado por escrito.</p>
         <div class="quien__enlaces">
-          <a class="enlace-flecha" href="https://www.linkedin.com/in/pablo-ortega-ins%C3%BAa-775b92277/" target="_blank" rel="noopener">Ver mi perfil en LinkedIn <Icono nombre="flecha-externa" /><span class="solo-lectores"> (se abre en una pestaña nueva)</span></a>
+          <a class="enlace-flecha" href="https://www.linkedin.com/in/pablo-ortega-ins%C3%BAa-775b92277/" target="_blank" rel="noopener">Ver mi perfil en LinkedIn<span class="solo-lectores"> (se abre en una pestaña nueva)</span></a>
           <a class="enlace-flecha" href="https://founder.airesolutionlabs.com/">Ver mi tarjeta digital</a>
         </div>
       </div>
@@ -152,7 +155,7 @@ const dosCifras = (n: number) => String(n).padStart(2, '0');
   </section>
 
   <section class="seccion" id="faq">
-    <div class="contenedor contenedor--lectura">
+    <div class="contenedor contenedor--columna">
       <h2 class="titulo-seccion">Preguntas frecuentes</h2>
       <Faq />
     </div>

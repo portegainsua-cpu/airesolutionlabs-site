@@ -18,5 +18,4 @@ const { icono, titulo, texto, nota, href } = Astro.props;
   <h3 class="titulo-tarjeta">{href ? <a class="tarjeta__enlace" href={href}>{titulo}</a> : titulo}</h3>
   <p class="tarjeta__texto">{texto}</p>
   {nota && <p class="tarjeta__nota">{nota}</p>}
-  {href && <span class="tarjeta__flecha" aria-hidden="true"><Icono nombre="flecha" /></span>}
 </article>

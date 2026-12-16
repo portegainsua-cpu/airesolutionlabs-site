@@ -4,7 +4,6 @@
 import Base from '../../../layouts/Base.astro';
 import HeroPagina from '../../../components/HeroPagina.astro';
 import BotonReserva from '../../../components/BotonReserva.astro';
-import Icono from '../../../components/Icono.astro';
 import SeccionLista from '../../../components/SeccionLista.astro';
 import TablaProductos from '../../../components/TablaProductos.astro';
 import NotaPrecios from '../../../components/NotaPrecios.astro';
@@ -80,7 +79,7 @@ const jsonld = {
 
     <HeroPagina migas={migas} etiqueta="Línea 3" titulo={h1} entradilla={entradilla}>
       <BotonReserva clase="boton boton--primario" evento={eventoDiagnostico}>Reservar diagnóstico gratuito</BotonReserva>
-      <a class="enlace-flecha" href="#incluye">Ver qué incluye <Icono nombre="flecha" /></a>
+      <a class="enlace-flecha" href="#incluye">Ver qué incluye</a>
     </HeroPagina>
 
     <SeccionLista titulo="Para equipos que trabajan cada uno a su manera" puntos={problemas} />
