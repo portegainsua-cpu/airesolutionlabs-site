@@ -1,9 +1,13 @@
 // «Cómo trabajo» (AIR-0039): capas que se ordenan al deslizar.
 // Tiempos y geometría copiados del diseño aprobado por Pablo (artboard «Cómo trabajo · cerrado»,
 // 17/12/2026). Solo transform y opacity (más el trazo de dos líneas del dibujo). Sin librerías.
-// La animación solo se activa en pantallas de 960 px o más de ancho y 720 px o más de alto, sin
-// «reducir movimiento» y con JavaScript. En los demás casos la sección se ve ya ordenada (estado
-// final), con los tres pasos a la vez.
+// La animación se activa con JavaScript y sin «reducir movimiento»:
+// - en el ordenador (960 px o más de ancho y 720 px o más de alto), con el dibujo a la derecha;
+// - en el móvil y la tableta (AIR-0042, pedido por Pablo el 20/12/2026), en versión compacta
+//   (.como--compacta): palabras arriba, dibujo en el centro y texto debajo, si la pantalla tiene
+//   al menos 520 px de alto.
+// En los demás casos (móvil apaisado, «reducir movimiento» o sin JavaScript) la sección se ve ya
+// ordenada (estado final), con los tres pasos a la vez.
 
 const RECORRIDO = 1100; // px de desplazamiento que dura la animación
 
@@ -113,8 +117,10 @@ export function iniciar() {
   seccion.querySelectorAll('[data-c]').forEach((el) => elementos.set(el.dataset.c, el));
 
   const pantalla = window.matchMedia('(min-width: 960px) and (min-height: 720px)');
+  const altaSuficiente = window.matchMedia('(min-height: 520px)');
   const menosMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)');
   const ancha = window.matchMedia('(min-width: 1200px)');
+  const visual = seccion.querySelector('.como__visual');
   const ALTO_CABECERA = 73;
   let activa = false;
   let pedido = false;
@@ -140,25 +146,34 @@ export function iniciar() {
   };
 
   const escala = () => {
-    // Escala del dibujo (600 × 700 en el diseño): la del ancho y que quepa en el alto visible
+    // Escala del dibujo (600 × 700 en el diseño)
+    if (seccion.classList.contains('como--compacta')) {
+      // Móvil y tableta: que quepa en el hueco central que deja la rejilla (palabras arriba, texto abajo)
+      const ancho = visual.clientWidth / 600;
+      const alto = visual.clientHeight / 700;
+      return Math.max(0.2, Math.min(ancho, alto, 1)).toFixed(3);
+    }
+    // Ordenador: la del ancho y que quepa en el alto visible
     const porAncho = ancha.matches ? 1 : 0.8;
     const porAlto = (window.innerHeight - ALTO_CABECERA - 40) / 700;
     return Math.min(porAncho, porAlto).toFixed(3);
   };
 
   const modo = () => {
-    const quiere = pantalla.matches && !menosMovimiento.matches;
+    const escritorio = pantalla.matches;
+    const quiere = !menosMovimiento.matches && (escritorio || altaSuficiente.matches);
     if (quiere) {
-      seccion.style.setProperty('--k', escala());
+      seccion.classList.toggle('como--compacta', !escritorio);
       if (!activa) {
         activa = true;
         seccion.classList.add('como--animada');
         window.addEventListener('scroll', alDesplazar, { passive: true });
       }
+      seccion.style.setProperty('--k', escala());
       pintar();
     } else if (activa) {
       activa = false;
-      seccion.classList.remove('como--animada');
+      seccion.classList.remove('como--animada', 'como--compacta');
       seccion.style.removeProperty('--k');
       window.removeEventListener('scroll', alDesplazar);
       limpiar(elementos, valoresTextos(1));
@@ -168,6 +183,7 @@ export function iniciar() {
 
   const cambio = (mq) => (mq.addEventListener ? mq.addEventListener('change', modo) : mq.addListener(modo));
   cambio(pantalla);
+  cambio(altaSuficiente);
   cambio(menosMovimiento);
   window.addEventListener('resize', () => { if (activa) seccion.style.setProperty('--k', escala()); }, { passive: true });
   modo();
