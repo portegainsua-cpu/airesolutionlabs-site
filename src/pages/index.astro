@@ -10,9 +10,9 @@ import { preguntasPublicadas, textoPlano } from '../data/faq.js';
 import { sitio, organizacion, persona, web } from '../data/entidad.js';
 import { eventoDiagnostico } from '../data/paginas.js';
 
-// title (≤ 60) y meta description (≤ 155), aprobados por Pablo el 06/10/2026
-const titulo = 'AI Resolution Labs: consultoría de tecnología e IA, Sevilla';
-const descripcion = 'Consultoría de tecnología e IA desde Sevilla para empresas de toda España: le explico qué le sirve, lo pongo en marcha y le enseño a usarlo.';
+// title (≤ 60) y meta description (≤ 155): AIR-0038, portada nueva (17/12/2026)
+const titulo = 'IA y automatización para pymes | AI Resolution Labs';
+const descripcion = 'Inteligencia artificial y automatización para pymes: primero ordeno sus procesos, después llega la IA. Desde Sevilla, para toda España.';
 
 // Organización, persona y web: comunes a todas las páginas (src/data/entidad.js)
 const jsonld = {
@@ -35,12 +35,20 @@ const jsonld = {
   ],
 };
 
-const flujo = [
-  'Rellena el formulario de su web',
-  'Sus datos se guardan en su hoja de clientes',
-  'Le llega un aviso al móvil',
-  'El cliente recibe la confirmación al momento',
-];
+// Visual «Traductor» del hero (AIR-0038): de la jerga técnica a lo que nota el cliente.
+// Geometría copiada del diseño aprobado (artboard «J · Traductor», 600 × 640; aquí se recorta
+// el lienzo a la zona dibujada, de y = 72 a y = 512). Sin flechas y sin animación.
+const terminos = [
+  ['API', 0.55], ['WEBHOOK', 0.78], ['LLM', 1], ['RAG', 0.66], ['OCR', 0.89],
+  ['AGENTES', 0.55], ['TOKENS', 0.78], ['EMBEDDINGS', 1], ['OAUTH', 0.66], ['JSON', 0.89],
+].map(([texto, opacidad], i) => ({ texto, opacidad, y: 136 + i * 40 }));
+const resultados = [
+  'Cada cliente recibe respuesta',
+  'Cada archivo, en su sitio',
+  'Lo repetitivo se hace solo',
+  'Su equipo usa la IA con criterio',
+].map((texto, i) => ({ texto, y: 217 + i * 72 }));
+const descripcionVisual = 'De la jerga técnica a lo que usted nota: cada cliente recibe respuesta, cada archivo en su sitio, lo repetitivo se hace solo y su equipo usa la IA con criterio.';
 
 const pasos = [
   { titulo: 'Diagnóstico gratuito', texto: '30 minutos para entender qué le quita tiempo y si puedo ayudarle.' },
@@ -54,27 +62,64 @@ const dosCifras = (n: number) => String(n).padStart(2, '0');
 <Base titulo={titulo} descripcion={descripcion} ruta="/" jsonld={jsonld}>
 
   <section class="hero" id="inicio">
-    <div class="contenedor rejilla-dos">
+    <div class="contenedor hero__rejilla">
       <div class="hero__texto">
-        <h1 class="titulo-portada">Tecnología e IA para empresas que no tienen tiempo de investigarla.</h1>
-        <p class="entradilla hero__entradilla">Sabe que la inteligencia artificial y las herramientas digitales pueden ahorrarle trabajo, pero no tiene horas para estudiarlas. Soy Pablo Ortega y hago esa parte por usted: le explico qué le sirve, lo pongo en marcha y le enseño a usarlo. Trabajo desde Sevilla con empresas de toda España.</p>
+        <h1 class="titulo-portada hero__titulo">Inteligencia artificial y automatización para pymes</h1>
+        <p class="hero__subtitulo">Tecnología e IA para empresas que no tienen tiempo de investigarla.</p>
+        <p class="hero__entradilla">Sabe que la inteligencia artificial y las herramientas digitales pueden ahorrarle trabajo, pero no tiene horas para estudiarlas. Soy Pablo Ortega y hago esa parte por usted: le explico qué le sirve, lo pongo en marcha y le enseño a usarlo. Trabajo desde Sevilla con empresas de toda España.</p>
         <div class="hero__acciones">
-          <a class="boton boton--primario" href="#contacto">Reserve 30 minutos gratis</a>
-          <a class="enlace-flecha" href="#servicios">Ver servicios</a>
+          <a class="boton boton--primario hero__boton" href="#contacto">Reserve su diagnóstico gratuito</a>
+          <a class="enlace-flecha hero__servicios" href="#servicios">Ver servicios</a>
+          <p class="texto-pequeno texto-apagado hero__nota">Diagnóstico gratuito la primera vez.</p>
         </div>
-        <p class="texto-pequeno texto-apagado">Diagnóstico gratuito la primera vez.</p>
       </div>
-      <div class="flujo">
-        <p class="etiqueta etiqueta--apagada flujo__titulo">Ejemplo · Un cliente le escribe desde la web</p>
-        <ol>
-          {flujo.map((paso, i) => (
-            <li class={i === flujo.length - 1 ? 'flujo__final' : undefined}>
-              <span class="flujo__numero">{dosCifras(i + 1)}</span>
-              <span>{paso}</span>
-            </li>
-          ))}
-        </ol>
-        <p class="texto-pequeno texto-apagado flujo__nota">Sin que nadie copie datos a mano.</p>
+
+      <!-- Ordenador y tableta (640 px o más): esquema horizontal en SVG -->
+      <svg class="traductor" viewBox="0 72 600 440" role="img" aria-label={descripcionVisual} fill="none">
+        <text x="0" y="96" class="traductor__etiqueta" fill="#4B5563">LO QUE SE OYE</text>
+        <text x="600" y="96" class="traductor__etiqueta" fill="#C2410C" text-anchor="end">LO QUE USTED NOTA</text>
+        {terminos.map((t) => (
+          <>
+            <text x="0" y={t.y} class="traductor__termino" opacity={t.opacidad}>{t.texto}</text>
+            <path d={`M 112 ${t.y - 4} C 160 ${t.y - 4}, 170 330, 206 330`} stroke="#6B7280" stroke-opacity="0.35" stroke-width="1" />
+          </>
+        ))}
+        {resultados.map((r) => (
+          <>
+            <path d={`M 274 330 C 320 330, 320 ${r.y}, 340 ${r.y}`} stroke="#2347C5" stroke-width="1.2" />
+            <circle cx="340" cy={r.y} r="3" fill="#2347C5" />
+            <text x="352" y={r.y + 5} class="traductor__resultado">{r.texto}</text>
+          </>
+        ))}
+        <rect x="206" y="296" width="68" height="68" rx="15" fill="#2347C5" />
+        <g transform="translate(223 314)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 27 L9.5 5 L16 27" stroke="#FFFFFF" />
+          <path d="M20.5 5 V27" stroke="#FFFFFF" />
+          <path d="M25 27 V5 h3.5 a5 5 0 0 1 0 10 H25 M28.5 15 L32 27" stroke="#FF8A4C" />
+        </g>
+      </svg>
+
+      <!-- Móvil (menos de 640 px): el mismo esquema en vertical -->
+      <div class="traductor-movil" role="img" aria-label={descripcionVisual}>
+        <p class="etiqueta etiqueta--apagada">LO QUE SE OYE</p>
+        <ul class="traductor-movil__terminos">
+          {terminos.map((t) => <li>{t.texto}</li>)}
+        </ul>
+        <div class="traductor-movil__eje">
+          <span class="traductor-movil__linea"></span>
+          <span class="traductor-movil__simbolo">
+            <svg width="32" height="30" viewBox="0 0 34 32" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 27 L9.5 5 L16 27" stroke="#FFFFFF" />
+              <path d="M20.5 5 V27" stroke="#FFFFFF" />
+              <path d="M25 27 V5 h3.5 a5 5 0 0 1 0 10 H25 M28.5 15 L32 27" stroke="#FF8A4C" />
+            </svg>
+          </span>
+          <span class="traductor-movil__linea traductor-movil__linea--cobalto"></span>
+        </div>
+        <p class="etiqueta traductor-movil__nota">LO QUE USTED NOTA</p>
+        <ul class="traductor-movil__resultados">
+          {resultados.map((r) => <li>{r.texto}</li>)}
+        </ul>
       </div>
     </div>
   </section>
@@ -168,7 +213,7 @@ const dosCifras = (n: number) => String(n).padStart(2, '0');
         <p class="entradilla contacto__entradilla">Le respondo lo antes posible, como máximo en 48 horas. Si no puedo ayudarle, también se lo digo.</p>
         <div class="contacto__reserva">
           <p>¿Prefiere hablarlo directamente?</p>
-          <BotonReserva evento={eventoDiagnostico}>Reserve 30 minutos gratis</BotonReserva>
+          <BotonReserva evento={eventoDiagnostico}>Reserve su diagnóstico gratuito</BotonReserva>
         </div>
       </div>
       <Formulario />

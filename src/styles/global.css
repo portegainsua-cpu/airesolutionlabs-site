@@ -56,7 +56,14 @@
   --boton-alto: 52px;          /* alto de los botones grandes (el mínimo táctil es 44 px) */
   --boton-relleno-x: 28px;     /* relleno lateral de los botones grandes */
   --menu-separacion: 28px;     /* separación entre enlaces de la cabecera (DESIGN §11) */
-  --flujo-numero-ancho: 28px;  /* columna de los números 01–04 del esquema del hero */
+  /* Portada nueva (AIR-0038, 17/12/2026): hueco entre la cabecera y el titular (56 px en el
+     ordenador, 28 px en el móvil; el resto de secciones sigue con --section-y) y titular de la
+     portada a 64 px en el ordenador y 40 px en el móvil (con 44 px, «automatización» no cabe a
+     360-390 px). Excepción de --text-display solo para el hero de la portada. */
+  --hero-top: clamp(1.75rem, 0.5rem + 3.5vw, 3.5rem);
+  --text-hero: clamp(2.5rem, 1.75rem + 2.5vw, 4rem);
+  --text-hero-subtitulo: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --text-hero-entradilla: clamp(1.0625rem, 1rem + 0.15vw, 1.125rem);
 
   /* Color (§7.1) */
   --color-bg: #FFFFFF;
@@ -345,60 +352,120 @@ button, input, textarea { font: inherit; }
   .menu-movil { display: none; }
 }
 
-/* --- Hero y esquema del flujo --- */
-.hero { padding: var(--section-y) 0 calc(var(--section-y) * 0.75); }
-/* En el móvil, el titular empieza cerca de la cabecera para que el botón se vea al abrir. */
-@media (max-width: 639px) {
-  .hero { padding-top: var(--space-4); }
+/* --- Hero de la portada y visual «Traductor» (AIR-0038) --- */
+.hero { padding: var(--hero-top) 0 calc(var(--section-y) * 0.75); }
+.hero__rejilla {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-7);
+  align-items: center;
 }
-.hero .rejilla-dos { align-items: center; }
-.hero__texto { display: flex; flex-direction: column; gap: var(--space-5); }
-.hero__entradilla { max-width: 34em; }
+@media (min-width: 960px) {
+  .hero__rejilla { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; }
+}
+@media (min-width: 1200px) {
+  .hero__rejilla { grid-template-columns: minmax(0, 1fr) minmax(0, 560px); }
+}
+.hero__texto { display: flex; flex-direction: column; max-width: 580px; }
+.hero__titulo { font-size: var(--text-hero); }
+.hero__subtitulo {
+  margin-top: 20px;
+  font-size: var(--text-hero-subtitulo);
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  font-weight: 500;
+  color: var(--color-text);
+}
+.hero__entradilla {
+  margin-top: var(--space-4);
+  max-width: 34em;
+  font-size: var(--text-hero-entradilla);
+  line-height: 1.55;
+  color: var(--color-text-muted);
+}
 .hero__acciones {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-3) var(--space-5);
-  padding-top: var(--space-2);
+  gap: 0 var(--space-5);
+  margin-top: var(--space-6);
+}
+.hero__nota { flex-basis: 100%; margin-top: var(--space-3); }
+/* Móvil: botón a ancho completo; debajo, la nota centrada y «Ver servicios» */
+@media (max-width: 639px) {
+  .hero__acciones { flex-direction: column; align-items: stretch; margin-top: var(--space-5); }
+  .hero__boton { width: 100%; }
+  .hero__nota { order: 1; margin-top: 10px; text-align: center; }
+  .hero__servicios { order: 2; justify-content: center; margin-top: 6px; }
 }
 
-.flujo {
-  border-radius: var(--radius-lg);
-  background: var(--color-surface);
-  padding: clamp(var(--space-5), 4vw, var(--space-bloque));
+/* Ordenador y tableta: esquema horizontal en SVG. Líneas finas, sin flechas ni animación. */
+.traductor { display: block; width: 100%; max-width: 600px; height: auto; }
+.traductor__etiqueta { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.8px; }
+.traductor__termino { font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.6px; fill: #6B7280; }
+.traductor__resultado { font-family: var(--font-sans); font-size: 15px; font-weight: 500; fill: var(--color-text); }
+.traductor-movil { display: none; }
+
+/* Móvil: el mismo esquema en vertical */
+@media (max-width: 639px) {
+  .traductor { display: none; }
+  .traductor-movil { display: block; padding-bottom: var(--space-2); }
+  .traductor-movil .etiqueta { font-size: 11px; letter-spacing: 0.08em; }
+  .traductor-movil__terminos {
+    list-style: none;
+    margin-top: var(--space-3);
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  .traductor-movil__terminos li {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.4;
+    color: #6B7280;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    padding: 6px 10px;
+  }
+  .traductor-movil__eje { display: flex; flex-direction: column; align-items: center; width: 60px; margin-top: var(--space-4); }
+  .traductor-movil__linea { width: 1px; height: 28px; background: rgb(107 114 128 / 0.35); }
+  .traductor-movil__linea--cobalto { background: var(--color-accent); }
+  .traductor-movil__simbolo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    border-radius: 14px;
+    background: var(--color-accent);
+  }
+  .traductor-movil__nota { color: var(--color-support); }
+  .traductor-movil__resultados {
+    list-style: none;
+    margin: var(--space-3) 0 0 30px;
+    padding: 0 0 0 var(--space-4);
+    border-left: 1px solid var(--color-accent);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .traductor-movil__resultados li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1rem;
+    font-weight: 500;
+  }
+  .traductor-movil__resultados li::before {
+    content: '';
+    flex: none;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--color-accent);
+  }
 }
-.flujo__titulo { margin-bottom: var(--space-5); }
-.flujo ol { list-style: none; padding: 0; display: flex; flex-direction: column; }
-.flujo li {
-  display: flex;
-  align-items: center;
-  gap: var(--space-4);
-  padding: var(--space-4) 20px;
-  background: var(--color-bg);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  font-weight: 500;
-}
-.flujo li + li { margin-top: var(--space-5); position: relative; }
-.flujo li + li::before {
-  content: '';
-  position: absolute;
-  left: 33px;
-  top: calc(-1 * var(--space-5) - 1px);
-  width: 1px;
-  height: var(--space-5);
-  background: var(--color-border);
-}
-.flujo__numero {
-  flex: none;
-  width: var(--flujo-numero-ancho);
-  font-family: var(--font-mono);
-  font-size: var(--text-label);
-  color: var(--color-support);
-}
-.flujo li.flujo__final { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-contrast); }
-.flujo__final .flujo__numero { color: var(--color-accent-soft); }
-.flujo__nota { margin-top: var(--space-5); }
 
 /* --- Bloque "Por qué" --- */
 /* Titular arriba, a la altura del primer punto de la lista (antes quedaba abajo, con un hueco encima) */
