@@ -467,14 +467,6 @@ button, input, textarea { font: inherit; }
   }
 }
 
-/* --- Bloque "Por qué" --- */
-/* Titular arriba, a la altura del primer punto de la lista (antes quedaba abajo, con un hueco encima) */
-.porque .rejilla-dos { gap: var(--space-6) var(--space-8); align-items: start; }
-.porque .lista-puntos { margin-top: 0; }
-.porque__titulo { margin-top: var(--space-4); }
-.porque__textos { display: flex; flex-direction: column; gap: var(--space-4); }
-.porque__destacado { font-size: var(--text-lead); line-height: 1.5; color: var(--color-on-dark); }
-
 /* --- Servicios (§11, tarjeta de servicio) --- */
 .cabecera-seccion .entradilla { margin-top: var(--space-4); }
 .tarjetas {
@@ -505,7 +497,7 @@ button, input, textarea { font: inherit; }
 .servicios__orientacion { margin-top: var(--space-bloque); color: var(--color-text-muted); }
 .servicios__orientacion a { font-weight: 500; }
 
-/* --- Cómo trabajo --- */
+/* --- Pasos de las páginas de servicio --- */
 .pasos {
   list-style: none;
   margin-top: var(--space-7);
@@ -524,6 +516,292 @@ button, input, textarea { font: inherit; }
   padding-top: var(--space-5);
   border-top: 1px solid var(--color-text);
 }
+
+/* --- Cómo trabajo: primero orden, después IA (AIR-0039, 17/12/2026) ---
+   Excepción del §12 del DESIGN.md aprobada por Pablo: animación ligada al desplazamiento solo aquí,
+   solo transform y opacity, y solo con .como--animada (960 px o más, 720 px o más de alto, sin
+   «reducir movimiento» y con JavaScript). Sin esa clase, la sección se ve ya ordenada y estática.
+   --k es la escala del dibujo (600 × 700 px en el diseño). */
+.como { --k: 0.52; --alto-cabecera: 73px; }
+@media (min-width: 400px) { .como { --k: 0.6; } }
+@media (min-width: 640px) { .como { --k: 0.75; } }
+@media (min-width: 960px) { .como { --k: 0.8; } }
+@media (min-width: 1200px) { .como { --k: 1; } }
+
+.como__rejilla {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "entrada" "visual" "flujo" "metodo";
+  gap: var(--space-7);
+}
+@media (min-width: 960px) {
+  .como__rejilla {
+    grid-template-columns: minmax(0, 1fr) calc(600px * var(--k));
+    grid-template-areas: "entrada visual" "flujo visual" "metodo visual";
+    grid-template-rows: auto auto 1fr;
+    gap: var(--space-6) 40px;
+  }
+}
+.como__entrada { grid-area: entrada; }
+.como__frase { margin-top: var(--space-4); }
+.como__suena { margin-top: var(--space-bloque); letter-spacing: 0.06em; }
+
+/* Los seis problemas. Con la animación, son las piezas flotantes del dibujo y esta lista queda
+   solo para lectores de pantalla. */
+.como__problemas {
+  list-style: none;
+  margin-top: var(--space-4);
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.como__problemas li {
+  padding: 8px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: var(--color-surface);
+  font-size: var(--text-small);
+  line-height: 1.4;
+}
+
+.como__metodo {
+  grid-area: metodo;
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+.como__metodo li { display: flex; flex-direction: column; }
+.como__paso-etiqueta { font-family: var(--font-mono); font-size: 14px; line-height: 1.4; color: var(--color-support); }
+.como__paso-titulo { margin-top: var(--space-3); font-size: var(--text-h3); }
+.como__paso-texto { margin-top: var(--space-3); font-size: var(--text-body); }
+
+.como__flujo {
+  grid-area: flujo;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-4);
+}
+.como__palabra { font-size: 22px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.3; }
+.como__palabra--activa { color: var(--color-accent); }
+.como__linea {
+  position: relative;
+  width: clamp(32px, 5vw, 72px);
+  height: 2px;
+  border-radius: 1px;
+  background: var(--color-border);
+  overflow: hidden;
+}
+.como__linea > span { position: absolute; inset: 0; background: var(--color-accent); transform-origin: 0 50%; }
+
+/* Dibujo: capas en 3D, en un lienzo de 600 × 700 escalado con --k. En el móvil y la tableta, la
+   tarjeta final va debajo del dibujo, a tamaño normal, y se recorta la franja superior del lienzo. */
+.como__visual {
+  grid-area: visual;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-5);
+}
+.como__escenario {
+  position: relative;
+  flex: none;
+  width: calc(600px * var(--k));
+  height: calc(560px * var(--k));
+  overflow: hidden;
+}
+.como__lienzo {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 600px;
+  height: 700px;
+  perspective: 2200px;
+  transform-origin: 0 0;
+  transform: translateY(calc(-100px * var(--k))) scale(var(--k));
+}
+.como__plano {
+  position: absolute;
+  left: 150px;
+  top: 340px;
+  width: 300px;
+  height: 300px;
+  transform-style: preserve-3d;
+  transform: rotateX(56deg) rotateZ(-40deg);
+}
+.como__capa, .como__baldosa, .como__pieza { position: absolute; }
+.como__capa {
+  inset: 0;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 24px 48px -12px rgb(10 16 34 / 0.18);
+}
+.como__capa--base { background: var(--color-surface); }
+.como__baldosa {
+  left: 18px;
+  top: 18px;
+  width: 126px;
+  height: 126px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-2);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: 0 8px 20px -10px rgb(10 16 34 / 0.25);
+}
+.como__pieza {
+  left: 0;
+  top: 0;
+  padding: 10px 14px;
+  white-space: nowrap;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  font-size: 15px;
+  box-shadow: 0 12px 24px -12px rgb(10 16 34 / 0.25);
+}
+.como__pieza--gris { background: var(--color-surface); }
+.como__capa--ia {
+  border: none;
+  background: var(--color-surface-dark);
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.como__ia-etiqueta { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; color: var(--color-on-dark-accent); }
+.como__ia-pregunta {
+  align-self: flex-end;
+  max-width: 200px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  background: var(--color-on-dark-border);
+  color: var(--color-on-dark);
+  font-size: 14px;
+  line-height: 1.4;
+}
+.como__ia-respuesta {
+  max-width: 210px;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.como__ia-respuesta span { height: 8px; border-radius: 4px; background: var(--color-border); }
+.como__ia-respuesta span:nth-child(1) { width: 90%; }
+.como__ia-respuesta span:nth-child(2) { width: 70%; }
+.como__ia-respuesta span:nth-child(3) { width: 80%; background: var(--color-accent-soft); }
+
+.como__tarjeta {
+  width: 100%;
+  max-width: 340px;
+  padding: var(--space-4) 18px;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: 0 24px 48px -12px rgb(10 16 34 / 0.18);
+}
+.como__tarjeta-titulo {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.4;
+  letter-spacing: 0.06em;
+  color: var(--color-support);
+}
+.como__tarjeta-punto { flex: none; width: 10px; height: 10px; margin-top: 3px; border-radius: 50%; background: var(--color-support); }
+.como__tarjeta ul { list-style: none; margin-top: 10px; padding: 0 0 0 2px; display: flex; flex-direction: column; gap: 6px; }
+.como__tarjeta li { display: flex; align-items: center; gap: var(--space-2); font-size: 14px; line-height: 1.35; }
+
+/* Ordenador: el dibujo entero (600 × 700) y la tarjeta encima, arriba a la derecha */
+@media (min-width: 960px) {
+  .como__visual { display: block; align-self: start; width: calc(600px * var(--k)); height: calc(700px * var(--k)); }
+  .como__escenario { height: calc(700px * var(--k)); overflow: visible; }
+  .como__lienzo { transform: scale(var(--k)); }
+  .como__tarjeta { position: absolute; top: calc(20px * var(--k)); right: 0; width: min(310px, calc(310px * var(--k) + 40px)); }
+}
+
+.como__aviso { display: none; }
+
+/* Con la animación: la escena se queda fija bajo la cabecera durante 1.100 px de desplazamiento */
+.como--animada { padding-bottom: 0; }
+.como--animada .como__escena { height: calc(100vh - var(--alto-cabecera) + 1100px); }
+.como--animada .como__fijo {
+  position: sticky;
+  top: var(--alto-cabecera);
+  height: calc(100vh - var(--alto-cabecera));
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+.como--animada .como__rejilla {
+  width: 100%;
+  grid-template-areas: "texto visual" "flujo visual";
+  grid-template-rows: 1fr auto;
+  align-items: center;
+  row-gap: var(--space-8);
+}
+.como--animada .como__entrada, .como--animada .como__metodo { grid-area: texto; align-self: center; }
+.como--animada .como__metodo { display: grid; }
+.como--animada .como__metodo li { grid-area: 1 / 1; }
+.como--animada .como__paso-titulo { font-size: var(--text-h2); }
+.como--animada .como__paso-texto { font-size: var(--text-lead); }
+.como--animada .como__flujo { align-self: start; flex-wrap: nowrap; }
+.como--animada .como__problemas {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.como--animada .como__aviso {
+  display: block;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: var(--space-5);
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: 0.06em;
+  color: var(--color-text-muted);
+}
+
+/* Paso a paso: los cuatro pasos y el único botón principal de la sección */
+.paso-a-paso { margin-top: var(--space-8); }
+.como--animada .paso-a-paso { margin-top: var(--space-6); padding-bottom: var(--section-y); }
+.paso-a-paso__frase { margin-top: var(--space-3); max-width: 68ch; font-size: var(--text-lead); line-height: 1.5; }
+.paso-a-paso__lista {
+  list-style: none;
+  margin-top: var(--space-7);
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6) var(--space-6);
+}
+@media (min-width: 600px) { .paso-a-paso__lista { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .paso-a-paso__lista { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.paso-a-paso__lista li {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-border);
+}
+.paso-a-paso__numero { font-family: var(--font-mono); font-size: 14px; line-height: 1.4; color: var(--color-support); }
+.paso-a-paso__boton { margin-top: var(--space-7); }
+@media (max-width: 639px) { .paso-a-paso__boton { width: 100%; } }
 
 /* --- Quién soy --- */
 .quien__rejilla { display: grid; gap: var(--space-5); }
