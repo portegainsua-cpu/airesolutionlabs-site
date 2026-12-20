@@ -29,8 +29,13 @@ Tecnología e IA para empresas que no tienen tiempo de investigarla: le explico 
 - [Automatizaciones y aplicaciones](https://www.airesolutionlabs.com/servicios/automatizacion-de-procesos/)
 - [Entorno de trabajo e IA](https://www.airesolutionlabs.com/servicios/microsoft-365-y-google-workspace/)
 - [Asesoría](https://www.airesolutionlabs.com/asesoria/)
+- [Blog](https://www.airesolutionlabs.com/blog/)
 - [Sobre mí](https://www.airesolutionlabs.com/sobre/)
 - [Página de contacto](https://www.airesolutionlabs.com/contacto/)
 - [Tarjeta digital del fundador, Pablo Ortega Insúa](https://founder.airesolutionlabs.com/)
 - [Aviso legal](https://www.airesolutionlabs.com/aviso-legal.html)
 - [Política de privacidad](https://www.airesolutionlabs.com/politica-privacidad.html)
+
+## Blog
+
+- [Cómo implementar la inteligencia artificial en su empresa sin empezar por la herramienta](https://www.airesolutionlabs.com/blog/implantar-ia-en-la-empresa/): seis pasos para implantar la IA en una pyme, empezando por el problema, los datos y el equipo antes que por la herramienta.

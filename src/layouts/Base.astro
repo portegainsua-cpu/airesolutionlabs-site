@@ -11,8 +11,10 @@ interface Props {
   ruta?: string;
   noindex?: boolean;
   jsonld?: object;
+  /** Artículos del blog (AIR-0036): og:type «article» y fechas en AAAA-MM-DD. */
+  articulo?: { publicado: string; modificado?: string };
 }
-const { titulo, descripcion, ruta, noindex = false, jsonld } = Astro.props;
+const { titulo, descripcion, ruta, noindex = false, jsonld, articulo } = Astro.props;
 const canonica = ruta ? new URL(ruta, Astro.site).href : undefined;
 ---
 <!doctype html>
@@ -26,7 +28,9 @@ const canonica = ruta ? new URL(ruta, Astro.site).href : undefined;
   {canonica && <link rel="canonical" href={canonica}>}
   {!noindex && (
     <>
-      <meta property="og:type" content="website">
+      <meta property="og:type" content={articulo ? 'article' : 'website'}>
+      {articulo && <meta property="article:published_time" content={articulo.publicado}>}
+      {articulo?.modificado && <meta property="article:modified_time" content={articulo.modificado}>}
       <meta property="og:locale" content="es_ES">
       <meta property="og:site_name" content="AI Resolution Labs">
       <meta property="og:title" content={titulo}>
