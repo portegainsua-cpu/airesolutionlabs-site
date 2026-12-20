@@ -26,7 +26,7 @@ export const preguntas = [
   },
   {
     pregunta: '¿Cuánto cuesta?',
-    respuesta: 'Depende de lo que necesite, y lo sabrá antes de empezar. Primero hablamos 30 minutos en un <a href="#contacto">diagnóstico gratuito</a>. Después le doy una propuesta por escrito con el precio cerrado y el plazo de cada fase. Cada fase se contrata por separado, así que decide paso a paso.',
+    respuesta: 'Depende de lo que necesite, y lo sabrá antes de empezar. Primero hablamos en un <a href="#contacto">diagnóstico gratuito</a>. Después le doy una propuesta por escrito con el precio cerrado y el plazo de cada fase. Cada fase se contrata por separado, así que decide paso a paso.',
     publicar: true,
   },
   {
