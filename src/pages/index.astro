@@ -9,6 +9,7 @@ import BotonReserva from '../components/BotonReserva.astro';
 import { preguntasPublicadas, textoPlano } from '../data/faq.js';
 import { sitio, organizacion, persona, web } from '../data/entidad.js';
 import { eventoDiagnostico } from '../data/paginas.js';
+import { valoresDibujo, estilo } from '../scripts/como-trabajo.js';
 
 // title (≤ 60) y meta description (≤ 155): AIR-0038, portada nueva (17/12/2026)
 const titulo = 'IA y automatización para pymes | AI Resolution Labs';
@@ -50,11 +51,44 @@ const resultados = [
 ].map((texto, i) => ({ texto, y: 217 + i * 72 }));
 const descripcionVisual = 'De la jerga técnica a lo que usted nota: cada cliente recibe respuesta, cada archivo en su sitio, lo repetitivo se hace solo y su equipo usa la IA con criterio.';
 
+// «Cómo trabajo» (AIR-0039, textos aprobados por Pablo el 17/12/2026). Sustituye a «Por qué existe
+// AI Resolution Labs»: sus seis problemas son ahora las piezas que se ordenan al deslizar.
+const problemas = [
+  'Datos copiados a mano',
+  'Clientes esperando respuesta',
+  'Tareas apuntadas en cualquier sitio',
+  'El mes, en varias hojas',
+  'Facturas perdidas',
+  'Funciones de IA pagadas y sin usar',
+];
+const pasosMetodo = [
+  { etiqueta: '01 · LA BASE', titulo: 'Primero, ordeno la base.', texto: 'Correo, archivos, calendario y equipo en un mismo sitio, bien organizado. Sin esto, lo demás no se sostiene.' },
+  { etiqueta: '02 · LOS FLUJOS', titulo: 'Después, automatización.', texto: 'Las tareas que hoy se hacen a mano, como copiar datos, avisar o responder, pasan a funcionar solas.' },
+  { etiqueta: '03 · IA Y AGENTES DE IA', titulo: 'Y entonces, la IA y los agentes de IA.', texto: 'Con el trabajo en orden, la IA y los agentes de IA generan productividad real. Sin ese orden, solo hace más rápido el desorden.' },
+];
+const baldosas = [
+  { nombre: 'Correo', icono: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>' },
+  { nombre: 'Archivos', icono: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>' },
+  { nombre: 'Calendario', icono: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>' },
+  { nombre: 'Equipo', icono: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/>' },
+];
+const comprobaciones = [
+  'Correo recibido',
+  'Informe o presupuesto creado',
+  'Registrado en la base de datos',
+  'Borrador de respuesta listo en su bandeja',
+];
+// Estado final del dibujo (capas ya ordenadas): es lo que se ve sin JavaScript, en el móvil y con
+// «reducir movimiento». Con la animación activa, src/scripts/como-trabajo.js lo recalcula al deslizar.
+const final = valoresDibujo(1);
+const e = (clave: string) => estilo(final[clave]);
+
 const pasos = [
-  { titulo: 'Diagnóstico gratuito', texto: '30 minutos para entender qué le quita tiempo y si puedo ayudarle.' },
-  { titulo: 'Propuesta cerrada', texto: 'Qué se hace, en qué plazo y por cuánto, por escrito.' },
+  { titulo: 'Diagnóstico gratuito', texto: 'Una conversación para ver qué le quita tiempo y decirle con franqueza si puedo ayudarle.' },
+  { titulo: 'Propuesta cerrada', texto: 'Por escrito: qué se hace, en qué plazo y por cuánto. Sin letra pequeña.' },
+  // «Empezamos», en plural, es intencionado (decisión de Pablo, 17/12/2026): habla del acompañamiento al cliente.
   { titulo: 'Construcción por fases', texto: 'Empezamos por lo que más tiempo ahorra. Lo prueba antes de pasar a lo siguiente.' },
-  { titulo: 'Entrega y formación', texto: 'Le enseño a usarlo para que no dependa de mí y, si quiere, me encargo del mantenimiento.' },
+  { titulo: 'Entrega y formación', texto: 'Le enseño a usarlo para que no dependa de mí. Si lo prefiere, me ocupo del mantenimiento.' },
 ];
 
 const dosCifras = (n: number) => String(n).padStart(2, '0');
@@ -124,26 +158,6 @@ const dosCifras = (n: number) => String(n).padStart(2, '0');
     </div>
   </section>
 
-  <section class="seccion seccion--oscura porque" id="porque">
-    <div class="contenedor rejilla-dos">
-      <div>
-        <p class="etiqueta">Por qué existe AI Resolution Labs</p>
-        <h2 class="titulo-seccion porque__titulo">Si algo de esto le pasa cada semana, se puede arreglar.</h2>
-      </div>
-      <div class="porque__textos">
-        <ul class="lista-puntos">
-          <li>Los mismos datos se copian a mano de un programa a otro, o de un correo a una hoja de cálculo.</li>
-          <li>Los contactos que llegan por la web o por los anuncios se acumulan y nadie tiene claro a quién llamar primero.</li>
-          <li>Cada persona del equipo apunta sus tareas en un sitio distinto: el correo, WhatsApp, una libreta.</li>
-          <li>Para saber cómo va el mes hay que juntar a mano varias hojas de cálculo.</li>
-          <li>Un documento o una factura se busca entre carpetas, correos y móviles.</li>
-          <li>Ya paga herramientas que incluyen funciones, a veces también de IA, que nadie en la empresa usa.</li>
-        </ul>
-        <p class="porque__destacado">Casi nunca empiezo por la IA. Primero ordeno cómo circula el trabajo: quién hace qué, dónde están los datos y qué pasos sobran. Con eso en orden, la automatización y la IA ahorran tiempo de verdad. Sin ese orden, solo hacen más rápido el desorden.</p>
-      </div>
-    </div>
-  </section>
-
   <section class="seccion seccion--alterna" id="servicios">
     <div class="contenedor">
       <div class="cabecera-seccion">
@@ -159,23 +173,115 @@ const dosCifras = (n: number) => String(n).padStart(2, '0');
     </div>
   </section>
 
-  <section class="seccion" id="como">
-    <div class="contenedor">
-      <div class="cabecera-seccion">
-        <h2 class="titulo-seccion">Cómo trabajo</h2>
-        <p class="entradilla">Proyectos con alcance y precio cerrados, por fases. Revisa cada paso antes de seguir.</p>
+  <section class="seccion como" id="como" aria-labelledby="como-titulo" data-como>
+    <!-- Alias: la antigua sección «Por qué existe AI Resolution Labs» se fusionó aquí (AIR-0039) -->
+    <span id="porque"></span>
+    <div class="como__escena">
+      <div class="como__fijo">
+        <div class="contenedor como__rejilla">
+          <div class="como__entrada" data-c="entrada">
+            <h2 class="titulo-seccion" id="como-titulo">Cómo trabajo: primero orden, después IA</h2>
+            <p class="entradilla como__frase">Antes de tocar nada, analizo cómo está todo.</p>
+            <p class="etiqueta etiqueta--apagada como__suena">¿LE SUENA ALGO DE ESTO?</p>
+            <ul class="como__problemas">
+              {problemas.map((t) => <li>{t}</li>)}
+            </ul>
+          </div>
+
+          <ol class="como__metodo">
+            {pasosMetodo.map((p, i) => (
+              <li data-c={`s${i + 1}`}>
+                <span class="como__paso-etiqueta">{p.etiqueta}</span>
+                <h3 class="titulo-seccion como__paso-titulo">{p.titulo}</h3>
+                <p class="entradilla como__paso-texto">{p.texto}</p>
+              </li>
+            ))}
+          </ol>
+
+          <p class="como__flujo">
+            <span class="como__palabra" data-c="w1">Análisis</span>
+            <span class="como__linea" aria-hidden="true"><span data-c="l1"></span></span>
+            <span class="solo-lectores">·</span>
+            <span class="como__palabra" data-c="w2">Plan</span>
+            <span class="como__linea" aria-hidden="true"><span data-c="l2"></span></span>
+            <span class="solo-lectores">·</span>
+            <span class="como__palabra como__palabra--activa" data-c="w3">Acción</span>
+          </p>
+
+          <div class="como__visual">
+            <div class="como__escenario" aria-hidden="true">
+              <div class="como__lienzo">
+              <div class="como__plano">
+                <div class="como__capa como__capa--base" data-c="base" style={e('base')}></div>
+                {baldosas.map((b, i) => (
+                  <div class="como__baldosa" data-c={`t${i}`} style={e(`t${i}`)}>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2347C5" stroke-width="1.5" set:html={b.icono}></svg>
+                    {b.nombre}
+                  </div>
+                ))}
+                {problemas.map((t, i) => (
+                  <div class:list={['como__pieza', { 'como__pieza--gris': i % 2 === 0 }]} data-c={`f${i}`} style={e(`f${i}`)}>{t}</div>
+                ))}
+                <div class="como__capa" data-c="flujos" style={e('flujos')}>
+                  <svg width="300" height="300" viewBox="0 0 300 300" fill="none">
+                    <path d="M70 80 H150 V150 H230 M150 150 V225 H85" stroke="#2347C5" stroke-width="2" stroke-dasharray="370" data-c="trazo1" style={e('trazo1')} />
+                    <path d="M150 225 H220" stroke="#C2410C" stroke-width="2" stroke-dasharray="70" data-c="trazo2" style={e('trazo2')} />
+                    <circle cx="70" cy="80" r="16" fill="#EEF2FD" stroke="#2347C5" stroke-width="2" />
+                    <circle cx="230" cy="150" r="16" fill="#EEF2FD" stroke="#2347C5" stroke-width="2" />
+                    <circle cx="85" cy="225" r="16" fill="#EEF2FD" stroke="#2347C5" stroke-width="2" />
+                    <circle cx="150" cy="150" r="22" fill="#2347C5" />
+                    <path d="M141 150 l6 6 l11 -12" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                    <circle cx="230" cy="225" r="10" fill="#C2410C" data-c="punto" style={e('punto')} />
+                  </svg>
+                </div>
+                <div class="como__capa como__capa--ia" data-c="ia" style={e('ia')}>
+                  <div class="como__ia-etiqueta">AGENTE DE IA</div>
+                  <div class="como__ia-pregunta" data-c="pregunta" style={e('pregunta')}>¿Qué pedidos faltan por confirmar?</div>
+                  <div class="como__ia-respuesta" data-c="respuesta" style={e('respuesta')}>
+                    <span></span><span></span><span></span>
+                  </div>
+                </div>
+              </div>
+              </div>
+            </div>
+
+            <div class="como__tarjeta" data-c="tarjeta" style={e('tarjeta')}>
+              <p class="como__tarjeta-titulo"><span class="como__tarjeta-punto" aria-hidden="true"></span>CORREO NUEVO · LISTO PARA SU REVISIÓN</p>
+              <ul>
+                {comprobaciones.map((c, i) => (
+                  <li data-c={`k${i + 1}`} style={e(`k${i + 1}`)}>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2347C5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10" /></svg>
+                    {c}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+        <p class="como__aviso" data-c="aviso">DESLICE Y VEA CÓMO QUEDARÍA</p>
       </div>
-      <ol class="pasos">
+    </div>
+
+    <div class="contenedor paso-a-paso">
+      <p class="etiqueta etiqueta--apagada">PASO A PASO</p>
+      <p class="paso-a-paso__frase">Sin sorpresas: sabe qué se hace, cuándo y por cuánto desde el principio.</p>
+      <ol class="paso-a-paso__lista">
         {pasos.map((p, i) => (
           <li>
-            <span class="etiqueta etiqueta--apagada">{dosCifras(i + 1)}</span>
+            <span class="paso-a-paso__numero">{dosCifras(i + 1)}</span>
             <h3 class="titulo-tarjeta">{p.titulo}</h3>
             <p class="texto-apagado">{p.texto}</p>
           </li>
         ))}
       </ol>
+      <BotonReserva clase="boton boton--primario paso-a-paso__boton" evento={eventoDiagnostico}>Reserve su diagnóstico gratuito</BotonReserva>
     </div>
   </section>
+
+  <script>
+    import { iniciar } from '../scripts/como-trabajo.js';
+    iniciar();
+  </script>
 
   <section class="seccion seccion--alterna quien" id="quien">
     <span id="nosotros"></span>

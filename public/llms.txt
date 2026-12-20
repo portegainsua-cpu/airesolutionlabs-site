@@ -20,7 +20,6 @@ Tecnología e IA para empresas que no tienen tiempo de investigarla: le explico 
 ## Páginas
 
 - [Inicio](https://www.airesolutionlabs.com/)
-- [Por qué](https://www.airesolutionlabs.com/#porque)
 - [Servicios](https://www.airesolutionlabs.com/#servicios)
 - [Cómo trabajo](https://www.airesolutionlabs.com/#como)
 - [Quién soy](https://www.airesolutionlabs.com/#quien)
