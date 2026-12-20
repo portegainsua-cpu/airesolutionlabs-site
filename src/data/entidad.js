@@ -93,6 +93,38 @@ export const paginaLd = (ruta, tipo, titulo, descripcion) => ({
   breadcrumb: { '@id': `${sitio}${ruta}#migas` },
 });
 
+// Blog (AIR-0036): el blog de la web, editado por la organización y escrito por Pablo
+export const blogLd = (articulos = []) => ({
+  '@type': 'Blog',
+  '@id': `${sitio}/blog/#blog`,
+  url: `${sitio}/blog/`,
+  name: 'Blog de AI Resolution Labs',
+  inLanguage: 'es-ES',
+  isPartOf: { '@id': `${sitio}/#web` },
+  publisher: { '@id': `${sitio}/#org` },
+  author: { '@id': `${sitio}/#pablo` },
+  ...(articulos.length ? { blogPost: articulos.map((ruta) => ({ '@id': `${sitio}${ruta}#articulo` })) } : {}),
+});
+
+// Artículo del blog. headline = H1 visible; about = la página de servicio principal que enlaza.
+export const articuloLd = ({ ruta, h1, descripcion, publicado, modificado, servicio }) => ({
+  '@type': 'BlogPosting',
+  '@id': `${sitio}${ruta}#articulo`,
+  url: `${sitio}${ruta}`,
+  headline: h1,
+  description: descripcion,
+  datePublished: publicado,
+  dateModified: modificado,
+  inLanguage: 'es-ES',
+  image: `${sitio}/pablo.webp`,
+  author: { '@id': `${sitio}/#pablo` },
+  publisher: { '@id': `${sitio}/#org` },
+  mainEntityOfPage: `${sitio}${ruta}`,
+  isPartOf: { '@id': `${sitio}/blog/#blog` },
+  about: { '@id': `${sitio}${servicio}#servicio` },
+  breadcrumb: { '@id': `${sitio}${ruta}#migas` },
+});
+
 // Servicio de una página de servicio. Sin offers mientras no haya precio publicado (brief §6.4).
 export const servicioLd = (ruta, nombre, descripcion) => ({
   '@type': 'Service',

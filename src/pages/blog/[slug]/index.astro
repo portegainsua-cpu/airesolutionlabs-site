@@ -1,0 +1,67 @@
+---
+// Artículo del blog (AIR-0036) en /blog/slug/. Plantilla de la propuesta AIR-0028: migas, H1, autor y
+// fecha, texto, recuadro con enlace al servicio, fuentes y la llamada final al diagnóstico.
+import { render } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import Migas from '../../../components/Migas.astro';
+import LlamadaFinal from '../../../components/LlamadaFinal.astro';
+import { migaInicio } from '../../../data/paginas.js';
+import { migaBlog, serviciosBlog, articulosPublicados, fechaLarga, fechaIso } from '../../../data/blog.js';
+import { organizacion, persona, web, migasLd, blogLd, articuloLd } from '../../../data/entidad.js';
+
+export async function getStaticPaths() {
+  const articulos = await articulosPublicados();
+  return articulos.map((a) => ({ params: { slug: a.id }, props: { articulo: a } }));
+}
+
+const { articulo } = Astro.props;
+const d = articulo.data;
+const { Content } = await render(articulo);
+const ruta = `/blog/${articulo.id}/`;
+const publicado = fechaIso(d.fecha);
+const modificado = fechaIso(d.actualizado ?? d.fecha);
+const migas = [migaInicio, migaBlog, { nombre: d.titulo, ruta }];
+
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    organizacion,
+    persona,
+    web,
+    blogLd(),
+    articuloLd({ ruta, h1: d.h1, descripcion: d.descripcion, publicado, modificado, servicio: d.servicios[0].ruta }),
+    migasLd(ruta, migas),
+  ],
+};
+---
+<Base titulo={d.titulo} descripcion={d.descripcion} ruta={ruta} jsonld={jsonld} articulo={{ publicado, modificado: d.actualizado ? modificado : undefined }}>
+  <article class="pagina">
+    <div class="contenedor contenedor--lectura">
+      <Migas migas={migas} />
+      <header class="pagina__cabecera">
+        <h1 class="titulo-pagina">{d.h1}</h1>
+        <p class="texto-apagado">
+          <a href="/sobre/">Pablo Ortega Insúa</a> · <time datetime={publicado}>{fechaLarga(d.fecha)}</time>
+          {d.actualizado && <> · actualizado el <time datetime={modificado}>{fechaLarga(d.actualizado)}</time></>}
+        </p>
+      </header>
+      <div class="texto-legal articulo">
+        <Content />
+      </div>
+      <aside class="destacado" aria-label="Servicios relacionados">
+        {d.servicios.map((s) => (
+          <p>{s.frase} <a href={s.ruta}>{serviciosBlog[s.ruta]}</a>.</p>
+        ))}
+      </aside>
+      {d.fuentes.length > 0 && (
+        <section class="articulo__fuentes" aria-labelledby="fuentes">
+          <h2 class="titulo-tarjeta" id="fuentes">Fuentes</h2>
+          <ul>
+            {d.fuentes.map((f) => <li><a href={f.url}>{f.texto}</a></li>)}
+          </ul>
+        </section>
+      )}
+    </div>
+  </article>
+  <LlamadaFinal />
+</Base>

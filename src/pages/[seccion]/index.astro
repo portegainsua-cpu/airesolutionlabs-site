@@ -1,0 +1,56 @@
+---
+// Listado del blog (AIR-0036) en /blog/. Ruta con parámetro para poder no generarla: solo existe si
+// hay al menos un artículo con «publicar: true» (nunca un listado vacío, DESIGN §13). El único valor
+// posible del parámetro es «blog», y sale como /blog/index.html, igual que las demás páginas.
+import Base from '../../layouts/Base.astro';
+import Migas from '../../components/Migas.astro';
+import LlamadaFinal from '../../components/LlamadaFinal.astro';
+import { migaInicio } from '../../data/paginas.js';
+import { migaBlog, articulosPublicados, fechaLarga, fechaIso } from '../../data/blog.js';
+import { organizacion, persona, web, migasLd, paginaLd, blogLd } from '../../data/entidad.js';
+
+export async function getStaticPaths() {
+  const articulos = await articulosPublicados();
+  return articulos.length ? [{ params: { seccion: 'blog' }, props: { articulos } }] : [];
+}
+
+const { articulos } = Astro.props;
+const ruta = '/blog/';
+const titulo = 'Blog de tecnología e IA para pymes · AI Resolution Labs';
+const descripcion = 'Escribo sobre cómo ordenar el trabajo de una empresa y aprovechar la tecnología y la IA, con ejemplos de pyme y sin tecnicismos.';
+const migas = [migaInicio, migaBlog];
+const rutaArticulo = (a) => `/blog/${a.id}/`;
+
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    organizacion,
+    persona,
+    web,
+    { ...paginaLd(ruta, 'CollectionPage', titulo, descripcion), mainEntity: { '@id': blogLd()['@id'] } },
+    blogLd(articulos.map(rutaArticulo)),
+    migasLd(ruta, migas),
+  ],
+};
+---
+<Base titulo={titulo} descripcion={descripcion} ruta={ruta} jsonld={jsonld}>
+  <div class="pagina">
+    <div class="contenedor">
+      <Migas migas={migas} />
+      <div class="pagina__cabecera">
+        <h1 class="titulo-pagina">Blog</h1>
+        <p class="entradilla">{descripcion}</p>
+      </div>
+      <div class="tarjetas blog__lista">
+        {articulos.map((a) => (
+          <article class="tarjeta tarjeta--enlace">
+            <p class="tarjeta__nota"><time datetime={fechaIso(a.data.fecha)}>{fechaLarga(a.data.fecha)}</time>{a.data.sector && ` · ${a.data.sector}`}</p>
+            <h2 class="titulo-tarjeta"><a class="tarjeta__enlace" href={rutaArticulo(a)}>{a.data.h1}</a></h2>
+            <p class="tarjeta__texto">{a.data.descripcion}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+  <LlamadaFinal />
+</Base>
