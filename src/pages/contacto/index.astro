@@ -11,7 +11,7 @@ import { organizacion, persona, web, migasLd, paginaLd } from '../../data/entida
 
 const ruta = '/contacto/';
 const titulo = 'Contacto · AI Resolution Labs';
-const descripcion = 'Reserve un diagnóstico gratuito de 30 minutos o escríbame. Respondo en un máximo de 48 horas. Trabajo desde Sevilla para toda España.';
+const descripcion = 'Reserve un diagnóstico gratuito o escríbame. Respondo en un máximo de 48 horas. Trabajo desde Sevilla para toda España.';
 const migas = [migaInicio, { nombre: 'Contacto', ruta }];
 
 const errorGeneral = 'No se ha podido enviar. Inténtelo de nuevo o escríbame a info@airesolutionlabs.com.';
@@ -55,11 +55,11 @@ const jsonld = {
 <Base titulo={titulo} descripcion={descripcion} ruta={ruta} jsonld={jsonld}>
   <div class="alterna">
 
-    <HeroPagina migas={migas} titulo="Hablemos de su empresa" entradilla="Puede reservar un diagnóstico gratuito de 30 minutos o escribirme. Respondo en un máximo de 48 horas." />
+    <HeroPagina migas={migas} titulo="Hablemos de su empresa" entradilla="Puede reservar un diagnóstico gratuito o escribirme. Respondo en un máximo de 48 horas." />
 
     <section class="seccion" id="diagnostico">
       <div class="contenedor contenedor--columna">
-        <h2 class="titulo-seccion">30 minutos gratis por videollamada</h2>
+        <h2 class="titulo-seccion">Diagnóstico gratuito por videollamada</h2>
         <p class="texto-bloque">Me cuenta qué le quita tiempo y qué herramientas usa, y le digo si puedo ayudarle. Después le envío un email con 2 o 3 oportunidades concretas y el siguiente paso. Es gratis la primera vez y no le compromete a nada.</p>
         <div class="acciones">
           <BotonReserva clase="boton boton--primario" evento={eventoDiagnostico}>Reservar diagnóstico</BotonReserva>

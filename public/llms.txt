@@ -9,12 +9,12 @@ Tecnología e IA para empresas que no tienen tiempo de investigarla: le explico 
 - Webs y captación: una web rápida y preparada para Google y para los buscadores de IA, con reservas y formularios que no dejan escapar a nadie.
 - Automatizaciones y aplicaciones: conecto sus herramientas para que nadie pase datos a mano y, cuando una suscripción le sale cara, creo una aplicación a su medida.
 - Entorno de trabajo e IA: correo, archivos, permisos y coordinación bien montados con Microsoft 365 u otra plataforma, y formación para que su equipo use la IA con criterio desde el primer día.
-- Diagnóstico gratuito de 30 minutos la primera vez.
+- Diagnóstico gratuito la primera vez.
 
 ## Contacto
 
 - Correo: info@airesolutionlabs.com
-- Sesión de diagnóstico de 30 minutos: https://cal.com/pablo-ortega-insua-wdoysa/diagnostico
+- Diagnóstico gratuito: https://cal.com/pablo-ortega-insua-wdoysa/diagnostico
 - Formulario de contacto: https://www.airesolutionlabs.com/#contacto
 
 ## Páginas
@@ -25,9 +25,9 @@ Tecnología e IA para empresas que no tienen tiempo de investigarla: le explico 
 - [Quién soy](https://www.airesolutionlabs.com/#quien)
 - [Preguntas frecuentes](https://www.airesolutionlabs.com/#faq)
 - [Contacto](https://www.airesolutionlabs.com/#contacto)
-- [Webs y captación](https://www.airesolutionlabs.com/servicios/webs-y-captacion/)
-- [Automatizaciones y aplicaciones](https://www.airesolutionlabs.com/servicios/automatizaciones-y-aplicaciones/)
-- [Entorno de trabajo e IA](https://www.airesolutionlabs.com/servicios/entorno-de-trabajo-e-ia/)
+- [Webs y captación](https://www.airesolutionlabs.com/servicios/paginas-web/)
+- [Automatizaciones y aplicaciones](https://www.airesolutionlabs.com/servicios/automatizacion-de-procesos/)
+- [Entorno de trabajo e IA](https://www.airesolutionlabs.com/servicios/microsoft-365-y-google-workspace/)
 - [Asesoría](https://www.airesolutionlabs.com/asesoria/)
 - [Sobre mí](https://www.airesolutionlabs.com/sobre/)
 - [Página de contacto](https://www.airesolutionlabs.com/contacto/)

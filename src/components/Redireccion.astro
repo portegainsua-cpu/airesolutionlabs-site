@@ -1,0 +1,23 @@
+---
+// Página de redirección para una dirección antigua (AIR-0025, direcciones nuevas de servicios,
+// decididas por Pablo el 19/12/2026). GitHub Pages no permite redirecciones de servidor: la
+// redirección instantánea (meta refresh a 0 s) con canonical a la dirección nueva es la que Google
+// trata como permanente. En Cloudflare Pages (etapa C) pasarán a ser 301 de servidor.
+interface Props { destino: string; titulo: string }
+const { destino, titulo } = Astro.props;
+const url = new URL(destino, Astro.site).href;
+---
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>{titulo} | AI Resolution Labs</title>
+  <link rel="canonical" href={url}>
+  <meta http-equiv="refresh" content={`0; url=${destino}`}>
+</head>
+<body>
+  <p>Esta página ha cambiado de dirección: <a href={destino}>{titulo}</a>.</p>
+</body>
+</html>
