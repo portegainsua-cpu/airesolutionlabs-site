@@ -519,8 +519,10 @@ button, input, textarea { font: inherit; }
 
 /* --- Cómo trabajo: primero orden, después IA (AIR-0039, 17/12/2026) ---
    Excepción del §12 del DESIGN.md aprobada por Pablo: animación ligada al desplazamiento solo aquí,
-   solo transform y opacity, y solo con .como--animada (960 px o más, 720 px o más de alto, sin
-   «reducir movimiento» y con JavaScript). Sin esa clase, la sección se ve ya ordenada y estática.
+   solo transform y opacity, y solo con .como--animada (sin «reducir movimiento» y con JavaScript;
+   en el ordenador desde 960 × 720 px y, desde AIR-0042, también en el móvil y la tableta con
+   .como--compacta si la pantalla tiene 520 px o más de alto). Sin esa clase, la sección se ve ya
+   ordenada y estática.
    --k es la escala del dibujo (600 × 700 px en el diseño). */
 .como { --k: 0.52; --alto-cabecera: 73px; }
 @media (min-width: 400px) { .como { --k: 0.6; } }
@@ -776,6 +778,69 @@ button, input, textarea { font: inherit; }
   font-size: var(--text-label);
   letter-spacing: 0.06em;
   color: var(--color-text-muted);
+}
+
+/* Móvil y tableta con la animación (AIR-0042): palabras arriba, dibujo en el hueco central y texto
+   debajo. El alto usa svh para que la barra del navegador del móvil no tape el texto. El script
+   calcula --k para que el dibujo quepa en el hueco central. */
+.como--compacta .como__escena {
+  height: calc(100vh - var(--alto-cabecera) + 1100px);
+  height: calc(100svh - var(--alto-cabecera) + 1100px);
+}
+.como--compacta .como__fijo {
+  height: calc(100vh - var(--alto-cabecera));
+  height: calc(100svh - var(--alto-cabecera));
+  padding: var(--space-4) 0 var(--space-5);
+  align-items: stretch;
+}
+.como--compacta .como__rejilla {
+  height: 100%;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "flujo" "visual" "texto";
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  row-gap: var(--space-4);
+  align-items: stretch;
+}
+.como--compacta .como__flujo { justify-self: center; gap: var(--space-3); }
+.como--compacta .como__palabra { font-size: 18px; }
+.como--compacta .como__linea { width: 28px; }
+.como--compacta .como__entrada, .como--compacta .como__metodo { align-self: end; }
+.como--compacta .como__entrada .titulo-seccion { font-size: var(--text-h3); }
+.como--compacta .como__frase { margin-top: var(--space-2); font-size: var(--text-body); }
+.como--compacta .como__suena { margin-top: var(--space-3); }
+.como--compacta .como__paso-titulo { margin-top: var(--space-2); font-size: var(--text-h3); }
+.como--compacta .como__paso-texto { margin-top: var(--space-2); font-size: var(--text-body); }
+.como--compacta .como__visual { display: block; position: relative; width: 100%; height: 100%; min-height: 0; }
+.como--compacta .como__escenario {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(600px * var(--k));
+  height: calc(700px * var(--k));
+  margin: calc(-350px * var(--k)) 0 0 calc(-300px * var(--k));
+  overflow: visible;
+}
+.como--compacta .como__lienzo { transform: scale(var(--k)); }
+.como--compacta .como__tarjeta {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  margin: 0 auto;
+  width: min(300px, 100%);
+  padding: var(--space-3) var(--space-4);
+}
+.como--compacta .como__tarjeta li { font-size: 13px; }
+.como--compacta .como__aviso { top: var(--space-4); bottom: auto; }
+/* Tableta en vertical: textos al tamaño del ordenador y columna de texto de 720 px como máximo */
+@media (min-width: 640px) {
+  .como--compacta .como__palabra { font-size: 22px; }
+  .como--compacta .como__linea { width: 48px; }
+  .como--compacta .como__entrada, .como--compacta .como__metodo { max-width: 720px; }
+  .como--compacta .como__entrada .titulo-seccion, .como--compacta .como__paso-titulo { font-size: var(--text-h2); }
+  .como--compacta .como__frase, .como--compacta .como__paso-texto { font-size: var(--text-lead); }
+  .como--compacta .como__tarjeta { width: 320px; }
+  .como--compacta .como__tarjeta li { font-size: 14px; }
 }
 
 /* Paso a paso: los cuatro pasos y el único botón principal de la sección */
