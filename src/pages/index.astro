@@ -6,6 +6,7 @@ import TarjetaServicio from '../components/TarjetaServicio.astro';
 import Faq from '../components/Faq.astro';
 import Formulario from '../components/Formulario.astro';
 import BotonReserva from '../components/BotonReserva.astro';
+import SimboloAir from '../components/SimboloAir.astro';
 import { preguntasPublicadas, textoPlano } from '../data/faq.js';
 import { sitio, organizacion, persona, web } from '../data/entidad.js';
 import { eventoDiagnostico } from '../data/paginas.js';
@@ -125,12 +126,9 @@ const dosCifras = (n: number) => String(n).padStart(2, '0');
             <text x="352" y={r.y + 5} class="traductor__resultado">{r.texto}</text>
           </>
         ))}
+        <!-- Icono AIR igual que el favicon (DESIGN §15.1): cuadrado cobalto de radio 7/32 y el símbolo oficial -->
         <rect x="206" y="296" width="68" height="68" rx="15" fill="#2347C5" />
-        <g transform="translate(223 314)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M3 27 L9.5 5 L16 27" stroke="#FFFFFF" />
-          <path d="M20.5 5 V27" stroke="#FFFFFF" />
-          <path d="M25 27 V5 h3.5 a5 5 0 0 1 0 10 H25 M28.5 15 L32 27" stroke="#FF8A4C" />
-        </g>
+        <SimboloAir tamano={68} fondo="oscuro" x={206} y={296} />
       </svg>
 
       <!-- Móvil (menos de 640 px): el mismo esquema en vertical -->
@@ -142,11 +140,7 @@ const dosCifras = (n: number) => String(n).padStart(2, '0');
         <div class="traductor-movil__eje">
           <span class="traductor-movil__linea"></span>
           <span class="traductor-movil__simbolo">
-            <svg width="32" height="30" viewBox="0 0 34 32" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M3 27 L9.5 5 L16 27" stroke="#FFFFFF" />
-              <path d="M20.5 5 V27" stroke="#FFFFFF" />
-              <path d="M25 27 V5 h3.5 a5 5 0 0 1 0 10 H25 M28.5 15 L32 27" stroke="#FF8A4C" />
-            </svg>
+            <SimboloAir tamano={60} fondo="oscuro" />
           </span>
           <span class="traductor-movil__linea traductor-movil__linea--cobalto"></span>
         </div>
