@@ -67,11 +67,17 @@ Las rondas leen las Instrucciones para agentes y la hoja «AI Resolution Labs - 
 ## Etapa B (páginas de servicio, asesoría, sobre y contacto)
 - Fuente de los textos: privado/2b/textos-etapa-b.md (aprobados) o el texto que Pablo haya aprobado en una tarea de la hoja. Se copian literalmente: no se reescriben, no se resumen y no se añaden textos propios. Si falta un texto, se pregunta a Pablo.
 - Tratamiento: "usted" con el cliente en toda la web, en primera persona del singular ("trabajo", "le respondo"). La portada ya está en "usted" (etapa B). Siguen en "tú" la 404 y los textos legales (aviso legal y política de privacidad): no se cambian sin el OK de Pablo.
-- Precios: interruptor único `mostrarPrecios` en src/config.js, a `false`. Todo lo marcado como [precio] (columnas de precio, packs, notas de IVA, bloque del coste del primer año) solo se genera con `true`; con `false` no puede aparecer ningún importe ni el símbolo € en el HTML generado. Nunca se oculta con CSS ni con comentarios. Solo Pablo decide cuándo pasa a `true`.
+- Precios: interruptor único `mostrarPrecios` en src/config.js, a `false`. Todo lo marcado como [precio] (columnas de precio, packs, notas de IVA, bloque del coste del primer año) solo se genera con `true`; con `false` no puede aparecer ningún importe ni el símbolo € en el HTML generado, salvo en los artículos del blog (ver «Importes en el blog»). Nunca se oculta con CSS ni con comentarios. Solo Pablo decide cuándo pasa a `true`.
 - Bloques con "publicar: no": `publicar: false` en Astro; no se generan (DESIGN §13). No se ocultan con CSS ni con comentarios.
 - Mientras `mostrarPrecios` sea `false`, el JSON-LD `Service` no lleva `offers`.
 - Las FAQ de cada página salen de la misma lista que su JSON-LD FAQPage: si cambia el texto, cambian los dos a la vez.
-- El texto sin terminar (`[`, `TODO`, `pendiente`, `próximamente`, `en construcción`) y el símbolo € los busca la comprobación de publicación en dist/: 0 en texto visible y 0 € en todo el HTML.
+- El texto sin terminar (`[`, `TODO`, `pendiente`, `próximamente`, `en construcción`) y el símbolo € los busca la comprobación de publicación en dist/: 0 en texto visible y 0 € en todo el HTML, salvo en los artículos del blog.
+
+## Importes en el blog (decidido por Pablo el 25/12/2026, AIR-0059)
+- Los artículos del blog (/blog/slug/) pueden llevar importes con €. El listado /blog/, la portada, los servicios, llms.txt y el resto de la web, no.
+- Solo precios de mercado o de herramientas, cada uno con su fuente enlazada y la fecha de consulta en el texto. Se vuelven a comprobar antes de cada PR.
+- Nunca las tarifas de Pablo ni cifras de sus clientes: esas siguen dependiendo de `mostrarPrecios`.
+- La ficha que revisa Pablo dice que el artículo lleva importes. Ampliar la excepción a otras páginas solo lo decide Pablo.
 
 ## Datos del negocio
 No inventes precios, NIF, direcciones, clientes, cifras ni reseñas. Si falta un dato, pregúntalo (en una ronda, en la columna L); TODO(Pablo) solo en comentarios de código o en el PR, nunca en texto visible.
