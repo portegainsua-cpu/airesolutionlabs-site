@@ -39,3 +39,4 @@ Tecnología e IA para empresas que no tienen tiempo de investigarla: le explico 
 ## Blog
 
 - [Cómo implementar la inteligencia artificial en su empresa sin empezar por la herramienta](https://www.airesolutionlabs.com/blog/implantar-ia-en-la-empresa/): seis pasos para implantar la IA en una pyme, empezando por el problema, los datos y el equipo antes que por la herramienta.
+- [¿Cuándo merece la pena una IA de pago frente a la gratuita?](https://www.airesolutionlabs.com/blog/ia-gratis-o-de-pago-empresa/): cuándo basta la IA gratis para uso personal y cuándo una empresa necesita un plan de empresa, según los datos que introduce.
