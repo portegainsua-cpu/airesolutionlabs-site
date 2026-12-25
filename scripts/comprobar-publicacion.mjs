@@ -14,8 +14,8 @@
 //                         Su salida va a la ficha que revisa Pablo; nunca se usa en GitHub Actions, cuyos registros son públicos.
 // --sin-dist              No mira dist/ (para comprobar antes de compilar).
 //
-// En GitHub Actions se ejecuta sin opciones: correos, teléfonos, DNI/NIE, IBAN, texto sin terminar y €.
-// Sale con código 1 si encuentra algo. Nunca imprime un nombre de la lista: solo su número de línea en ella.
+// En GitHub Actions se ejecuta sin opciones: correos, teléfonos, DNI/NIE, IBAN, texto sin terminar y € (salvo en los
+// artículos del blog). Sale con código 1 si encuentra algo. Nunca imprime un nombre de la lista: solo su número de línea en ella.
 
 import { execSync } from 'node:child_process';
 import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
@@ -45,6 +45,11 @@ const EXCEPCIONES = [
   // Política de privacidad (texto legal, solo lo cambia Pablo): habla de la inscripción de un proveedor, no de la web.
   /pendiente de figurar en la lista oficial/i,
 ];
+
+// Páginas donde se permite el símbolo € aunque mostrarPrecios sea false: solo los artículos del blog
+// (/blog/slug/), no el listado /blog/ ni el resto de la web. Decidido por Pablo el 25/12/2026 (AIR-0059) para
+// precios de mercado con fuente y fecha. Las tarifas de Pablo siguen dependiendo de mostrarPrecios.
+const EURO_PERMITIDO = [/^dist\/blog\/[^/]+\/index\.html$/];
 
 // ---------- utilidades ----------
 const sinAcentos = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
@@ -136,7 +141,7 @@ if (!flag('--sin-dist')) {
     const texto = readFileSync(p, 'utf8');
     revisaDatos(texto, rel);
     if (nombres.length) revisaNombres(texto, rel, nombres);
-    if (texto.includes('€')) apunta('Símbolo €', rel, 'no puede haber importes mientras mostrarPrecios sea false');
+    if (texto.includes('€') && !EURO_PERMITIDO.some((r) => r.test(rel.replaceAll('\\', '/')))) apunta('Símbolo €', rel, 'solo se permiten importes en los artículos del blog mientras mostrarPrecios sea false');
     if (ext === '.html' || ext === '.htm') {
       let vis = textoVisible(texto);
       for (const e of EXCEPCIONES) vis = vis.replace(new RegExp(e.source, e.flags.includes('g') ? e.flags : e.flags + 'g'), ' ');
