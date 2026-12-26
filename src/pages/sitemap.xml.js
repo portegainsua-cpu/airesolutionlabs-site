@@ -7,7 +7,7 @@ const paginasFijas = [
   ['/', '2026-12-21'],
   ['/servicios/paginas-web/', '2026-12-20'],
   ['/servicios/automatizacion-de-procesos/', '2026-12-23'],
-  ['/servicios/microsoft-365-y-google-workspace/', '2026-12-23'],
+  ['/servicios/microsoft-365-y-google-workspace/', '2026-12-26'],
   ['/asesoria/', '2026-12-20'],
   ['/sobre/', '2026-12-25'],
   ['/contacto/', '2026-12-20'],

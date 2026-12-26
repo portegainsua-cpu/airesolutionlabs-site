@@ -3,6 +3,7 @@ titulo: "Implantar IA en una pyme sin empezar por la herramienta"
 descripcion: "Seis pasos para implantar la inteligencia artificial en una pyme: primero el problema y los datos, después la herramienta, y con el equipo formado."
 h1: "Cómo implementar la inteligencia artificial en su empresa sin empezar por la herramienta"
 fecha: 2026-12-20
+actualizado: 2026-12-26
 servicios:
   - ruta: /servicios/automatizacion-de-procesos/
     frase: "Si la tarea que más tiempo le quita es pasar datos de un programa a otro, le explico cómo lo resuelvo en"
@@ -63,6 +64,8 @@ Con el problema definido, elegir es mucho más fácil. Mis criterios:
 - Que la entiendan quienes la van a usar cada día, no solo quien la compra.
 - Que se pueda probar con casos reales de su empresa antes de comprometerse.
 - Que las cuentas y los datos queden a nombre de su empresa.
+
+Si duda entre la versión gratuita y la de pago, lo explico en [cuándo merece la pena una IA de pago frente a la gratuita](/blog/ia-gratis-o-de-pago-empresa/).
 
 A veces la mejor respuesta ni siquiera es IA. Una automatización que conecta dos programas con [Make](https://www.make.com/) o [n8n](https://n8n.io/) resuelve muchas tareas repetitivas sin que ningún modelo de IA tome decisiones.
 
