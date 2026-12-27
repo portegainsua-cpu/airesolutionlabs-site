@@ -15,7 +15,7 @@ export const preguntas = [
   },
   {
     pregunta: '¿Trabaja solo en Sevilla?',
-    respuesta: 'No. Tengo la base en Sevilla y trabajo con empresas de toda España, en persona o por videollamada.',
+    respuesta: 'No. Tengo la base en Sevilla y trabajo con empresas de toda España, en persona o por videollamada. Si su empresa está aquí, vea cómo funciona la <a href="/consultoria-ia-sevilla/">consultoría de IA en Sevilla</a>.',
     publicar: true,
   },
   {
