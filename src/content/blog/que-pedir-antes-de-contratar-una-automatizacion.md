@@ -2,7 +2,7 @@
 titulo: "Qué pedir antes de contratar una automatización"
 descripcion: "Ocho cosas que debe pedir por escrito antes de contratar una automatización y una tabla para comparar propuestas sin fijarse solo en el precio."
 h1: "Qué pedir antes de contratar una automatización para su empresa"
-fecha: 2026-12-27
+fecha: 2027-01-24
 servicios:
   - ruta: /servicios/automatizacion-de-procesos/
     frase: "Si quiere ver qué incluyo yo y cómo trabajo, lo tiene en"
