@@ -2,7 +2,7 @@
 titulo: "Cuánto cuesta automatizar una pyme con IA en España"
 descripcion: "Cuadro de precios publicados para automatizar una pyme con IA: por tipo de trabajo, qué los encarece y cómo saber si le compensa."
 h1: "Cuánto cuesta automatizar una pyme con inteligencia artificial: precios publicados en 2026"
-fecha: 2026-12-27
+fecha: 2027-01-10
 servicios:
   - ruta: /servicios/automatizacion-de-procesos/
     frase: "Si quiere saber qué automatizaría primero en su empresa, le explico cómo trabajo en"
