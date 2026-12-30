@@ -1,0 +1,132 @@
+---
+// Asistentes y agentes de IA, con el taller y la formación (AIR-0072). Textos aprobados por Pablo el 30/12/2026.
+import Base from '../../../layouts/Base.astro';
+import HeroPagina from '../../../components/HeroPagina.astro';
+import BotonReserva from '../../../components/BotonReserva.astro';
+import SeccionLista from '../../../components/SeccionLista.astro';
+import TablaProductos from '../../../components/TablaProductos.astro';
+import SeccionPasos from '../../../components/SeccionPasos.astro';
+import SeccionFaq from '../../../components/SeccionFaq.astro';
+import LlamadaFinal from '../../../components/LlamadaFinal.astro';
+import { eventoDiagnostico, migaInicio, migaServicios } from '../../../data/paginas.js';
+import { organizacion, persona, web, migasLd, faqLd, paginaLd, servicioLd } from '../../../data/entidad.js';
+
+const ruta = '/servicios/asistentes-y-agentes-de-ia/';
+const titulo = 'Asistentes y agentes de IA para pymes | AI Resolution Labs';
+const descripcion = 'Asistentes de IA que responden con los documentos de su empresa, agentes que preparan tareas y formación para su equipo. Desde Sevilla.';
+const h1 = 'Asistentes y agentes de IA para su empresa';
+const entradilla = 'Preparo asistentes que responden a su equipo a partir de los documentos de su empresa, y agentes que revisan información, preparan tareas y avisan. También enseño a su equipo a usar la inteligencia artificial en el trabajo diario, con criterio y con control.';
+const migas = [migaInicio, migaServicios, { nombre: 'Asistentes y agentes de IA', ruta }];
+
+const problemas = [
+  'Su equipo pregunta lo mismo una y otra vez, y la respuesta está en un documento que nadie encuentra.',
+  'Alguien dedica un rato cada semana a revisar correos, pedidos o plazos para ver qué falta.',
+  'El equipo usa ChatGPT o Copilot por su cuenta, sin un criterio común sobre qué datos se pueden meter.',
+  'Ha oído hablar de los agentes de IA y no sabe qué podrían hacer en una empresa como la suya.',
+];
+
+const servicios = [
+  { nombre: 'Asistente inteligente', texto: 'Su equipo pregunta y el asistente responde a partir de los documentos y las instrucciones de su empresa.' },
+  { nombre: 'Agentes proactivos', texto: 'Revisan información, preparan tareas y avisan sin que nadie se lo pida cada vez. Antes de enviar, pagar o publicar algo, esperan la aprobación de una persona.' },
+  { nombre: 'Taller y formación en IA', texto: 'Su equipo aprende a usar la IA con ejemplos de su propio trabajo, en línea o en su empresa.' },
+];
+
+const decisiones = [
+  'Qué documentos puede consultar el asistente y cuáles no.',
+  'Si se envía, se paga o se publica lo que ha preparado un agente.',
+  'Qué tareas se quedan como están, porque conviene que las haga alguien de su equipo.',
+];
+
+const pasos = [
+  { titulo: 'Diagnóstico gratuito.', texto: 'Vemos dónde le sirve la IA y dónde no.' },
+  { titulo: 'Propuesta por escrito.', texto: 'Qué hará el asistente o el agente, qué no hará, precio cerrado y plazo.' },
+  { titulo: 'Pruebas.', texto: 'Lo preparo y lo probamos con casos reales de su empresa.' },
+  { titulo: 'Entrega y formación.', texto: 'Lo ajusto con lo aprendido en las pruebas y enseño a su equipo a usarlo.' },
+];
+
+const preguntas = [
+  {
+    pregunta: '¿Tengo que ordenar mis documentos antes?',
+    respuesta: 'Ayuda mucho. Un asistente responde con lo que encuentra: si hay tres versiones del mismo documento, puede contestar con la que no toca. Si hace falta, primero <a href="/servicios/microsoft-365-y-google-workspace/">ordenamos el correo, los archivos y los permisos</a>.',
+  },
+  {
+    pregunta: '¿Y si el asistente se inventa algo?',
+    respuesta: 'Puede pasar. Los modelos de IA a veces dan respuestas falsas que parecen correctas, y <a href="https://openai.com/index/why-language-models-hallucinate/">los propios fabricantes lo reconocen</a>. Por eso el asistente trabaja con los documentos de su empresa como fuente, tiene limitado lo que puede hacer y, antes de que algo llegue a un cliente, a un pago o a un documento oficial, lo revisa una persona.',
+  },
+  {
+    pregunta: '¿Un asistente de IA sustituye a mi equipo?',
+    respuesta: 'No es para eso. Le quita tareas repetitivas, y las decisiones siguen siendo de una persona.',
+  },
+  {
+    pregunta: '¿Qué pasa con los datos de mi empresa?',
+    respuesta: 'Antes de empezar le explico qué datos pasan por cada herramienta, a qué proveedor y para qué. No los uso para entrenar modelos de IA. Si voy a tratar datos de sus clientes, firmamos el contrato que exige el RGPD.',
+  },
+  {
+    pregunta: '¿La formación puede ser en mi empresa?',
+    respuesta: 'Sí, en su empresa o en línea. Los ejemplos salen del trabajo de su equipo. El número de sesiones depende de cuántas personas sean y de lo que ya sepan, y lo verá en la propuesta.',
+  },
+  // Las dos últimas están también, palabra por palabra, en la página de Microsoft 365 y Google Workspace
+  // hasta el segundo cambio de AIR-0072. Si cambia una, cambia la otra.
+  {
+    pregunta: '¿El Reglamento europeo de IA me obliga a formar a mi equipo?',
+    // La cita entre comillas es literal del art. 4 en la redacción del Reglamento (UE) 2026/1744 (DOUE, versión en español)
+    respuesta: 'Le obliga a tomar medidas para que su equipo aprenda a usar la IA, si su empresa la usa en su actividad, aunque no le exige un nivel concreto. El artículo 4 del Reglamento (UE) 2024/1689 se aplica desde el 2 de febrero de 2025. Con la reforma del <a href="https://eur-lex.europa.eu/eli/reg/2026/1744/oj/spa">Reglamento (UE) 2026/1744</a>, en vigor desde el 27 de julio de 2026, pide a las empresas que usan sistemas de IA que adopten medidas para «apoyar la promoción de la alfabetización en materia de IA» de su personal. Un taller o una formación es una forma directa de hacerlo. Mis talleres y formaciones incluyen un registro de fecha, contenidos y asistentes, que le sirve para demostrar las medidas que ha tomado. Esta respuesta es información general, no asesoramiento jurídico.',
+  },
+  {
+    pregunta: '¿Sirve si mi equipo no sabe de tecnología?',
+    respuesta: 'Sí. Las sesiones parten de las tareas que ya hace cada persona, sin tecnicismos. El objetivo es que al terminar las usen solas.',
+  },
+];
+
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    organizacion,
+    persona,
+    web,
+    paginaLd(ruta, 'WebPage', titulo, descripcion),
+    migasLd(ruta, migas),
+    servicioLd(ruta, h1, entradilla),
+    faqLd(ruta, preguntas),
+  ],
+};
+---
+<Base titulo={titulo} descripcion={descripcion} ruta={ruta} jsonld={jsonld}>
+  <div class="alterna">
+
+    <HeroPagina migas={migas} etiqueta="Asistentes y agentes de IA" titulo={h1} entradilla={entradilla}>
+      <BotonReserva clase="boton boton--primario" evento={eventoDiagnostico}>Reservar diagnóstico gratuito</BotonReserva>
+      <a class="enlace-flecha" href="#incluye">Ver qué incluye</a>
+    </HeroPagina>
+
+    <SeccionLista titulo="Para equipos que quieren usar la IA con criterio" puntos={problemas} />
+
+    <section class="seccion" id="incluye">
+      <div class="contenedor">
+        <h2 class="titulo-seccion">Qué puedo preparar para usted</h2>
+        <TablaProductos columnas={['Servicio', 'Qué obtiene']} filas={servicios} />
+        <p class="texto-bloque">Las licencias y suscripciones van aparte y a nombre de su empresa. Si todavía no sabe si necesita pagar por la IA, lea <a href="/blog/ia-gratis-o-de-pago-empresa/">cuándo merece la pena una IA de pago frente a la gratuita</a>.</p>
+      </div>
+    </section>
+
+    <section class="seccion">
+      <div class="contenedor contenedor--columna">
+        <h2 class="titulo-seccion">Qué diferencia hay entre un asistente y un agente</h2>
+        <p class="texto-bloque">Un asistente contesta cuando alguien le pregunta. Un agente trabaja sin que se lo pidan cada vez: revisa lo que usted le indique, prepara la tarea y avisa.</p>
+        <p class="texto-bloque">Por ejemplo, un asistente puede responder qué dice su manual sobre una devolución. Un agente puede mirar cada mañana qué pedidos siguen sin confirmar y dejar preparado el correo para que usted lo revise.</p>
+        <p class="texto-bloque">Si lo que necesita es pasar datos de un programa a otro siguiendo siempre la misma regla, no le hace falta un agente. Le basta con <a href="/servicios/automatizacion-de-procesos/">una automatización</a>.</p>
+      </div>
+    </section>
+
+    <SeccionLista titulo="Lo que decide siempre una persona" puntos={decisiones} />
+
+    <SeccionPasos titulo="Primero qué hará, después cómo" pasos={pasos}>
+      <p class="herramientas">Uso los modelos de OpenAI, Anthropic o Google, según lo que ya tenga su empresa y lo que haga falta. Si quiere ir preparándolo, en <a href="/blog/implantar-ia-en-la-empresa/">cómo implementar la inteligencia artificial en su empresa sin empezar por la herramienta</a> explico qué conviene revisar antes.</p>
+    </SeccionPasos>
+
+    <SeccionFaq preguntas={preguntas} />
+
+    <LlamadaFinal />
+
+  </div>
+</Base>

@@ -4,12 +4,13 @@ import { sitio } from '../data/entidad.js';
 import { articulosPublicados, fechaIso } from '../data/blog.js';
 
 const paginasFijas = [
-  ['/', '2026-12-27'],
-  ['/servicios/paginas-web/', '2026-12-20'],
-  ['/servicios/automatizacion-de-procesos/', '2026-12-23'],
-  ['/servicios/microsoft-365-y-google-workspace/', '2026-12-26'],
+  ['/', '2026-12-30'],
+  ['/servicios/paginas-web/', '2026-12-30'],
+  ['/servicios/automatizacion-de-procesos/', '2026-12-30'],
+  ['/servicios/microsoft-365-y-google-workspace/', '2026-12-30'],
+  ['/servicios/asistentes-y-agentes-de-ia/', '2026-12-30'],
   ['/asesoria/', '2026-12-20'],
-  ['/consultoria-ia-sevilla/', '2026-12-27'],
+  ['/consultoria-ia-sevilla/', '2026-12-30'],
   ['/sobre/', '2026-12-27'],
   ['/contacto/', '2026-12-20'],
   ['/aviso-legal.html', '2026-10-05'],
