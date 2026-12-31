@@ -30,6 +30,8 @@ export const organizacion = {
     'Automatizaciones e integraciones',
     'Aplicaciones a medida',
     'Implantación de Microsoft 365 y Google Workspace',
+    'Asistentes de IA para empresas',
+    'Agentes de IA',
     'Formación en IA para equipos',
   ],
 };

@@ -5,6 +5,7 @@ export const serviciosBlog = {
   '/servicios/paginas-web/': 'Webs y captación',
   '/servicios/automatizacion-de-procesos/': 'Automatizaciones y aplicaciones',
   '/servicios/microsoft-365-y-google-workspace/': 'Entorno de trabajo e IA',
+  '/servicios/asistentes-y-agentes-de-ia/': 'Asistentes y agentes de IA',
   '/asesoria/': 'Asesoría',
 };
 export const rutasServicio = Object.keys(serviciosBlog);
