@@ -1,6 +1,8 @@
 ---
 // Pie (DESIGN §11): contacto, blog, enlaces legales, LinkedIn y año. Sin enlace a Condiciones (retiradas).
 // El blog va solo en el pie hasta que haya 3 artículos; entonces pasa también al menú (AIR-0028, D1).
+// El año se toma al compilar, en hora de Madrid: cambia solo con la primera publicación de cada año (AIR-0091).
+const anio = new Intl.DateTimeFormat('es-ES', { year: 'numeric', timeZone: 'Europe/Madrid' }).format(new Date());
 ---
 <footer class="pie">
   <div class="contenedor">
@@ -15,6 +17,6 @@
       <a href="/politica-privacidad.html">Privacidad</a>
       <a href="https://www.linkedin.com/in/pablo-ortega-ins%C3%BAa-775b92277/" target="_blank" rel="noopener">LinkedIn<span class="solo-lectores"> (se abre en una pestaña nueva)</span></a>
     </nav>
-    <p class="pie__copyright">© 2026 AI Resolution Labs</p>
+    <p class="pie__copyright">© {anio} AI Resolution Labs</p>
   </div>
 </footer>
